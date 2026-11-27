@@ -1,0 +1,750 @@
+/* Klozdesk 2.0 — Retained Visual Design System
+   Preserves the founder-approved aesthetic: warm neutral paper (#F8F7FC / #FFFFFF),
+   deep ink (#17132E / #1C1D1F), signature Klozdesk purple (#6E3FF3),
+   pill-with-arrow buttons, editorial Bento cards, and dark glass-rim dawn footer. */
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/external/dreamteam-webflow-assets.rehankhurshid1.workers.dev/site/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --kz-ink: #17132E;
+  --kz-ink-soft: #2E294E;
+  --kz-slate: #5B6170;
+  --kz-slate-light: #8A90A2;
+  --kz-purple: #6E3FF3;
+  --kz-purple-hover: #5B2EE0;
+  --kz-purple-soft: #F3EEFF;
+  --kz-lavender: #C4B5FD;
+  --kz-paper: #F8F7FC;
+  --kz-white: #FFFFFF;
+  --kz-border: rgba(23, 19, 46, 0.09);
+  --kz-border-strong: rgba(23, 19, 46, 0.16);
+  --kz-dark-bg: #110E22;
+  --kz-dark-card: #1A1631;
+  --kz-green: #15803D;
+  --kz-green-bg: #ECFDF5;
+  --kz-amber: #B45309;
+  --kz-amber-bg: #FFFBEB;
+  --kz-radius-sm: 10px;
+  --kz-radius-md: 16px;
+  --kz-radius-lg: 24px;
+  --kz-radius-pill: 9999px;
+  --kz-shadow-card: 0 1px 2px rgba(23, 19, 46, 0.04), 0 12px 32px rgba(23, 19, 46, 0.05);
+  --kz-shadow-elevated: 0 20px 50px rgba(23, 19, 46, 0.10), 0 0 0 1px rgba(23, 19, 46, 0.06);
+  --kz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--kz-ink);
+  background-color: var(--kz-white);
+  line-height: 1.6;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.kz-mono {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.kz-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.kz-container-narrow {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header & Navigation */
+.kz-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--kz-border);
+}
+
+.kz-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  gap: 24px;
+}
+
+.kz-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.kz-logo-img {
+  height: 30px;
+  width: auto;
+}
+
+.kz-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.kz-nav-link {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--kz-slate);
+  transition: color 0.2s var(--kz-ease);
+}
+
+.kz-nav-link:hover,
+.kz-nav-link.is-active {
+  color: var(--kz-ink);
+}
+
+.kz-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kz-mobile-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--kz-border-strong);
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--kz-ink);
+}
+
+.kz-mobile-menu {
+  display: none;
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--kz-border);
+  background: var(--kz-white);
+}
+
+.kz-mobile-menu.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Signature Pill Button with Circle Arrow */
+.kz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 6px 6px 20px;
+  border-radius: var(--kz-radius-pill);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s var(--kz-ease), background-color 0.2s var(--kz-ease), box-shadow 0.2s var(--kz-ease);
+  white-space: nowrap;
+}
+
+.kz-btn:active {
+  transform: scale(0.98);
+}
+
+.kz-btn-primary {
+  background: var(--kz-ink);
+  color: var(--kz-white);
+  box-shadow: 0 4px 14px rgba(23, 19, 46, 0.16);
+}
+
+.kz-btn-primary:hover {
+  background: #251F47;
+  box-shadow: 0 8px 22px rgba(110, 63, 243, 0.24);
+}
+
+.kz-btn-purple {
+  background: var(--kz-purple);
+  color: var(--kz-white);
+  box-shadow: 0 6px 18px rgba(110, 63, 243, 0.28);
+}
+
+.kz-btn-purple:hover {
+  background: var(--kz-purple-hover);
+}
+
+.kz-btn-light {
+  background: var(--kz-white);
+  color: var(--kz-ink);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.kz-btn-light:hover {
+  background: #F4F1FF;
+}
+
+.kz-btn-secondary {
+  padding: 12px 22px;
+  background: var(--kz-white);
+  color: var(--kz-ink);
+  border: 1px solid var(--kz-border-strong);
+}
+
+.kz-btn-secondary:hover {
+  background: var(--kz-paper);
+  border-color: rgba(110, 63, 243, 0.35);
+}
+
+.kz-btn-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--kz-purple);
+  color: var(--kz-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--kz-ease);
+}
+
+.kz-btn-purple .kz-btn-circle {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.kz-btn-light .kz-btn-circle {
+  background: var(--kz-ink);
+  color: var(--kz-white);
+}
+
+.kz-btn:hover .kz-btn-circle {
+  transform: translateX(2px);
+}
+
+/* Ambient Hero Wash (Retained Soft Lavender/Indigo Dawn Feel) */
+.kz-hero {
+  position: relative;
+  padding: 84px 0 88px;
+  background:
+    radial-gradient(48% 42% at 50% 0%, rgba(167, 139, 250, 0.20) 0%, rgba(167, 139, 250, 0) 100%),
+    radial-gradient(38% 36% at 85% 24%, rgba(110, 63, 243, 0.10) 0%, rgba(110, 63, 243, 0) 100%),
+    linear-gradient(180deg, #FAF9FE 0%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--kz-border);
+}
+
+.kz-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--kz-radius-pill);
+  background: var(--kz-white);
+  border: 1px solid rgba(110, 63, 243, 0.20);
+  box-shadow: 0 2px 8px rgba(110, 63, 243, 0.06);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kz-ink-soft);
+  margin-bottom: 20px;
+}
+
+.kz-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kz-purple);
+  box-shadow: 0 0 0 4px rgba(110, 63, 243, 0.16);
+}
+
+.kz-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kz-purple);
+  margin: 0 0 12px;
+}
+
+.kz-h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  color: var(--kz-ink);
+  margin: 0 0 20px;
+}
+
+.kz-h2 {
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  color: var(--kz-ink);
+  margin: 0 0 16px;
+}
+
+.kz-h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  color: var(--kz-ink);
+  margin: 0 0 8px;
+}
+
+.kz-lead {
+  font-size: clamp(16.5px, 1.8vw, 19px);
+  line-height: 1.6;
+  color: var(--kz-slate);
+  margin: 0;
+}
+
+/* Sections */
+.kz-section {
+  padding: 96px 0;
+}
+
+.kz-section-tinted {
+  background: var(--kz-paper);
+  border-top: 1px solid var(--kz-border);
+  border-bottom: 1px solid var(--kz-border);
+}
+
+.kz-section-dark {
+  background: var(--kz-dark-bg);
+  color: var(--kz-white);
+}
+
+.kz-section-dark .kz-h2,
+.kz-section-dark .kz-h3 {
+  color: var(--kz-white);
+}
+
+.kz-section-dark .kz-lead {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.kz-section-head {
+  max-width: 720px;
+  margin-bottom: 48px;
+}
+
+.kz-section-head.is-center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Cards & Grids */
+.kz-card {
+  background: var(--kz-white);
+  border: 1px solid var(--kz-border);
+  border-radius: var(--kz-radius-lg);
+  padding: 28px;
+  box-shadow: var(--kz-shadow-card);
+  transition: transform 0.24s var(--kz-ease), box-shadow 0.24s var(--kz-ease), border-color 0.24s var(--kz-ease);
+}
+
+.kz-card:hover {
+  border-color: rgba(110, 63, 243, 0.22);
+}
+
+.kz-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.kz-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.kz-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.kz-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Concept Window / Evidence UI */
+.kz-concept-frame {
+  background: var(--kz-white);
+  border: 1px solid rgba(23, 19, 46, 0.11);
+  border-radius: 24px;
+  box-shadow: var(--kz-shadow-elevated);
+  overflow: hidden;
+}
+
+.kz-concept-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--kz-ink);
+  color: var(--kz-white);
+  font-size: 13px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kz-badge-purple {
+  background: var(--kz-purple-soft);
+  color: var(--kz-purple);
+}
+
+.kz-badge-green {
+  background: var(--kz-green-bg);
+  color: var(--kz-green);
+}
+
+.kz-badge-amber {
+  background: var(--kz-amber-bg);
+  color: var(--kz-amber);
+}
+
+.kz-badge-neutral {
+  background: rgba(23, 19, 46, 0.06);
+  color: var(--kz-slate);
+}
+
+/* Waveform */
+.kz-waveform {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--kz-paper);
+  border: 1px solid var(--kz-border);
+}
+
+.kz-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  flex: 1;
+}
+
+.kz-bars span {
+  display: block;
+  width: 3px;
+  border-radius: 99px;
+  background: var(--kz-purple);
+  opacity: 0.78;
+}
+
+/* Photo cards */
+.kz-photo-wrap {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--kz-border);
+  background: var(--kz-paper);
+  position: relative;
+}
+
+.kz-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Interactive Tabs (Product 5 Working Areas) */
+.kz-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.kz-tab {
+  padding: 10px 18px;
+  border-radius: var(--kz-radius-pill);
+  border: 1px solid var(--kz-border-strong);
+  background: var(--kz-white);
+  color: var(--kz-slate);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--kz-ease);
+}
+
+.kz-tab:hover {
+  color: var(--kz-ink);
+  border-color: var(--kz-purple);
+}
+
+.kz-tab.is-active {
+  background: var(--kz-ink);
+  color: var(--kz-white);
+  border-color: var(--kz-ink);
+}
+
+.kz-tab-panel {
+  display: none;
+}
+
+.kz-tab-panel.is-active {
+  display: block;
+  animation: kzFadeUp 0.25s var(--kz-ease);
+}
+
+/* FAQ Accordion */
+.kz-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kz-faq-item {
+  background: var(--kz-white);
+  border: 1px solid var(--kz-border);
+  border-radius: var(--kz-radius-md);
+  overflow: hidden;
+}
+
+.kz-faq-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--kz-ink);
+  cursor: pointer;
+}
+
+.kz-faq-icon {
+  font-size: 20px;
+  color: var(--kz-purple);
+  transition: transform 0.2s var(--kz-ease);
+  flex-shrink: 0;
+}
+
+.kz-faq-item.is-open .kz-faq-icon {
+  transform: rotate(45deg);
+}
+
+.kz-faq-body {
+  display: none;
+  padding: 0 24px 20px;
+  color: var(--kz-slate);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.kz-faq-item.is-open .kz-faq-body {
+  display: block;
+}
+
+/* Forms */
+.kz-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.kz-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--kz-ink);
+}
+
+.kz-input,
+.kz-select,
+.kz-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--kz-border-strong);
+  background: var(--kz-white);
+  color: var(--kz-ink);
+  font-family: inherit;
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.kz-input:focus,
+.kz-select:focus,
+.kz-textarea:focus {
+  outline: none;
+  border-color: var(--kz-purple);
+  box-shadow: 0 0 0 3px rgba(110, 63, 243, 0.14);
+}
+
+.kz-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+/* Retained Dark Glass-Rim Footer with Dawn Band */
+.kz-footer {
+  position: relative;
+  background: var(--kz-dark-bg);
+  color: var(--kz-white);
+  padding: 88px 0 40px;
+  overflow: hidden;
+}
+
+.kz-footer-glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1100px;
+  height: 360px;
+  background: radial-gradient(50% 60% at 50% 45%, rgba(110, 63, 243, 0.36) 0%, rgba(167, 139, 250, 0.14) 45%, rgba(17, 14, 34, 0) 100%);
+  pointer-events: none;
+}
+
+.kz-footer-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.kz-footer-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0 0 16px;
+}
+
+.kz-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kz-footer-link {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.2s;
+}
+
+.kz-footer-link:hover {
+  color: var(--kz-white);
+}
+
+.kz-footer-bottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 28px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.kz-footer-wordmark {
+  margin-top: 40px;
+  opacity: 0.18;
+  max-height: 88px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+@keyframes kzFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .kz-grid-2,
+  .kz-grid-3,
+  .kz-grid-4,
+  .kz-grid-6,
+  .kz-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kz-nav-links,
+  .kz-nav-actions {
+    display: none;
+  }
+
+  .kz-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .kz-hero {
+    padding: 56px 0 64px;
+  }
+
+  .kz-section {
+    padding: 64px 0;
+  }
+}
