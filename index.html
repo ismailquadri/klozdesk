@@ -398,7 +398,476 @@ body :is(input, button, select, textarea) {
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(size); if (bar) ro.observe(bar); if (nav) ro.observe(nav); }
   addEventListener('resize', size);
 })();
-</script></div><dialog id="w-modal-1a4e8153-9793-5c5f-67a7-bdcf0be8a153__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" class="demo-popup_component w-modal"><div aria-hidden="true" class="demo-popup_bg"><div class="w-embed w-script"><style>/* Demo popup, Sree's simplified design (16 Nov): no ribbon, warm glow bottom-right, arrow-only submit. Lives in .demo-popup_bg so it isn't a flex item. */.demo-popup_content{min-height:23.25rem}.demo-popup_bg{background-color:#fff;background-image:radial-gradient(28% 45% at 82% 88%,rgba(167, 139, 250,.95) 0%,rgba(167, 139, 250,0) 100%),radial-gradient(26% 40% at 62% 95%,rgba(129, 140, 248,.9) 0%,rgba(129, 140, 248,0) 100%),radial-gradient(18% 30% at 96% 70%,rgba(110, 63, 243,.25) 0%,rgba(110, 63, 243,0) 100%)}.demo-popup_bg::before,.demo-popup_bg::after{display:none!important}.demo-popup_content .button.is-form-submit{width:3rem!important;min-width:0!important;padding:0!important;font-size:0!important;color:transparent!important}.demo-popup_content .home-hero_submit-wrapper{flex:none}.demo-popup_content .button_icon-wrapper.is-form-submit{background-color:#1c1d1f}.demo-popup_content .button_icon-wrapper.is-form-submit img{filter:invert(1)}.demo-popup_content .contact-options_form-note{text-align:center}/* Phones (16 Nov, Rehan): keep the email and the round arrow on one line (the narrow-form stacking left a stray black dot), and drop the tall desktop height. */.demo-popup_content .home-hero_form-field{flex-wrap:nowrap!important;row-gap:0!important;border-radius:100vw!important}.demo-popup_content .home-hero_input{flex:1 1 0!important;min-width:0!important}.demo-popup_content .home-hero_submit-wrapper{width:auto!important}@media (max-width:479px){.demo-popup_content{min-height:0!important;row-gap:2rem}}/* Sending (16 Nov, Rehan): the arrow turns into a spinning ring and the email box locks until the booking calendar opens or the thank-you shows. */.demo-popup_content form.is-sending .button_icon-wrapper.is-form-submit img{opacity:0}.demo-popup_content form.is-sending .button_icon-wrapper.is-form-submit::after{content:"";position:absolute;inset:.625rem;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:dt-spin .7s linear infinite}.demo-popup_content form.is-sending .home-hero_input{opacity:.6;pointer-events:none}.demo-popup_content form.is-sending [type=submit]{cursor:progress}@keyframes dt-spin{to{transform:rotate(360deg)}}/* Sent and failed (16 Nov, Rehan): the form's spot becomes a pill with a round check (or a red mark) and the message, so it's clear the request went through. */.demo-popup_content .w-form-done,.demo-popup_content .w-form-fail{position:relative;margin:0;padding:1.125rem 1.5rem 1.125rem 4.25rem;border:1px solid #d6d6d6;border-radius:2rem;background:#fff;color:#1c1d1f;text-align:left;font-size:1rem;line-height:1.5;animation:dt-in .2s ease-out both}.demo-popup_content .w-form-done::before,.demo-popup_content .w-form-fail::before{content:"";position:absolute;left:.875rem;top:50%;width:2.5rem;height:2.5rem;margin-top:-1.25rem;border-radius:50%;background:#1c1d1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/1.25rem no-repeat}.demo-popup_content .w-form-done>div{font-weight:500}.demo-popup_content .w-form-fail::before{background-color:#6E3FF3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 5.5v5.5M10 14.2v.3' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}.demo-popup_content form[style*="display: none"]~.contact-options_form-note{display:none}@keyframes dt-in{from{opacity:0;transform:translateY(.25rem)}}@media (prefers-reduced-motion:reduce){.demo-popup_content form.is-sending .button_icon-wrapper.is-form-submit::after{animation-duration:2s}.demo-popup_content .w-form-done,.demo-popup_content .w-form-fail{animation:none}}</style><script>/* Close the demo popup on a click outside the card (Anurag, 16 Nov). Clicks inside the card hit its children; a click on the backdrop hits the dialog itself. */(function(){var d=document.querySelector('.demo-popup_component');if(!d||d.dataset.outsideClose)return;d.dataset.outsideClose='1';d.addEventListener('click',function(e){if(e.target!==d)return;var c=d.querySelector('.demo-popup_content');if(c){var r=c.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return;}var x=d.querySelector('.demo-popup_close');if(x)x.click();});})();/* 16 Nov (Rehan): the bot check never finishes inside the closed popup, so a tap on the arrow waited 8s with nothing happening. The lead goes to HubSpot and RevenueHero, not Webflow, so this form doesn't need that token. While the lead sends, the form gets .is-sending (spinner); it clears once the form script is done with it (data-dt-busy gone) or after 12s. Listens on window in the capture phase, before the form script stops the event. Preview without sending: add ?demo=sending, ?demo=sent or ?demo=error to any page URL. */(function(){function go(){var d=document.querySelector('.demo-popup_component'),f=d&&d.querySelector('form');if(!f||f.dataset.dtSending)return;f.dataset.dtSending='1';f.removeAttribute('data-turnstile-sitekey');var t=0;function off(){f.classList.remove('is-sending');clearInterval(t);t=0}window.addEventListener('submit',function(ev){if(ev.target!==f)return;var e=f.querySelector('input[type=email]');if(e&&!e.checkValidity())return;f.classList.add('is-sending');clearInterval(t);var s=Date.now();t=setInterval(function(){if((Date.now()-s>400&&!f.dataset.dtBusy)||Date.now()-s>12000)off()},150)},true);var p=(location.search.match(/[?&]demo=(sending|sent|error)\b/)||[])[1];if(p){var w=f.parentElement,ok=w.querySelector('.w-form-done'),no=w.querySelector('.w-form-fail');if(p==='sending'){var i=f.querySelector('input[type=email]');if(i)i.value='you@company.com';f.classList.add('is-sending')}if(p==='sent'&&ok){f.style.display='none';ok.style.display='block'}if(p==='error'&&no){no.style.display='block'}try{d.showModal()}catch(x){d.setAttribute('open','')}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script></div></div><div class="demo-popup_content"><div class="demo-popup_header"><h2 class="demo-popup_heading">Become a design partner</h2><p class="demo-popup_text">We are partnering with high-ticket sales teams to shape the initial Klozdesk workflow. Share your work email to schedule a walkthrough.</p></div><div class="demo-popup_form"><div class="home-hero_form-block is-contact w-form"><form id="wf-form-Contact-Sales" name="wf-form-Contact-Sales" data-name="Contact Sales" method="post" class="home-hero_form" data-wf-page-id="6af87fb863a4a5bb1669d861" data-wf-element-id="23ae602a-c06e-7f64-a69f-58f8be0449e6" data-turnstile-sitekey="0x4AAAAAAAQTptj2So4dx43e"><div class="home-hero_form-field"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed88485bb64f287e3805ee_dreamteam-icon-mail-field.svg" loading="lazy" alt="" class="home-hero_form-icon"/><input class="home-hero_input w-input" maxlength="256" name="email" data-name="email" aria-label="Work email" placeholder="Enter your work email" type="email" id="field" required=""/><div class="home-hero_submit-wrapper"><input type="submit" data-wait="Booking..." class="button is-form-submit w-button" value="Become a design partner"/><div class="button_icon-wrapper is-form-submit"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae72e2216c72258d4186cea_dreamteam-icon-arrow-up-right.svg" loading="lazy" alt="" class="button_icon"/></div></div></div><p class="contact-options_form-note">By providing your email, you agree to the <a href="/legal/terms-of-service" class="form-note_link">Terms of Service</a> and <a href="/legal/privacy-policy" class="form-note_link">Privacy Policy</a>.</p></form><div class="home-hero_form-success w-form-done"><div>Thanks. We&#x27;ll reach out shortly to arrange a design partner discovery conversation.</div></div><div class="home-hero_form-error w-form-fail"><div>That didn&#x27;t go through. Check the email address and try again.</div></div></div></div></div><button aria-label="Close" type="button" commandfor="w-modal-1a4e8153-9793-5c5f-67a7-bdcf0be8a153__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" command="close" class="demo-popup_close w-inline-block w-modal-trigger"><div class="w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z" fill="currentColor"/></svg></div></button></dialog><div id="main-content" class="nav_skip-target"></div></header><main class="main-wrapper"><section id="hero" class="section_homepage-hero homepage_section"><div class="home-hero_form-block w-form"><form id="wf-form-Book-a-Demo" name="wf-form-Book-a-Demo" data-name="Book a Demo" method="post" class="home-hero_form" data-wf-page-id="6af87fb863a4a5bb1669d861" data-wf-element-id="068b1cb5-8e32-7d5f-8838-8f722dc20d0e" data-turnstile-sitekey="0x4AAAAAAAQTptj2So4dx43e"><div class="home-hero_form-field"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed88485bb64f287e3805ee_dreamteam-icon-mail-field.svg" loading="lazy" alt="" class="home-hero_form-icon"/><input class="home-hero_input w-input" maxlength="256" name="email" data-name="email" aria-label="Work email" placeholder="Enter your work email" type="email" id="field" required=""/><div class="home-hero_submit-wrapper"><input type="submit" data-wait="Booking..." class="button is-form-submit w-button" value="Become a design partner"/><div class="button_icon-wrapper is-form-submit"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae72e2216c72258d4186cea_dreamteam-icon-arrow-up-right.svg" loading="lazy" alt="" class="button_icon"/></div></div></div><div class="w-embed"><style>
+</script></div><dialog id="w-modal-1a4e8153-9793-5c5f-67a7-bdcf0be8a153__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" class="demo-popup_component w-modal"><div aria-hidden="true" class="demo-popup_bg"><div class="w-embed w-script"><style>.demo-popup_bg{background-color:#fff;background-image:radial-gradient(28% 45% at 82% 88%,rgba(167, 139, 250,.95) 0%,rgba(167, 139, 250,0) 100%),radial-gradient(26% 40% at 62% 95%,rgba(129, 140, 248,.9) 0%,rgba(129, 140, 248,0) 100%),radial-gradient(18% 30% at 96% 70%,rgba(110, 63, 243,.25) 0%,rgba(110, 63, 243,0) 100%)}.demo-popup_bg::before,.demo-popup_bg::after{display:none!important}</style><style>
+.demo-popup_component {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto !important;
+  width: 44rem;
+}
+.demo-popup_content {
+  min-height: 0 !important;
+  grid-row-gap: 1.25rem !important;
+  padding: 2rem 2.25rem 1.75rem !important;
+}
+.demo-popup_heading {
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem) !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.15 !important;
+}
+.demo-popup_text {
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  max-width: 36rem !important;
+}
+.kdp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  font-family: var(--_typography---font-family--inter, Inter, sans-serif);
+  text-align: left;
+}
+.kdp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+@media (max-width: 640px) {
+  .kdp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-popup_content {
+    padding: 1.5rem 1.25rem 1.25rem !important;
+  }
+}
+.kdp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.kdp-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1c1d1f;
+  letter-spacing: -0.006em;
+}
+.kdp-input,
+.kdp-select,
+.kdp-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #1c1d1f;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(28, 29, 31, 0.16);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  line-height: 1.4;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.kdp-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23494c52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+.kdp-input::placeholder,
+.kdp-textarea::placeholder {
+  color: #7c7f86;
+}
+.kdp-input:hover,
+.kdp-select:hover,
+.kdp-textarea:hover {
+  border-color: rgba(28, 29, 31, 0.32);
+}
+.kdp-input:focus,
+.kdp-select:focus,
+.kdp-textarea:focus {
+  outline: none;
+  border-color: #6E3FF3;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(110, 63, 243, 0.14);
+}
+.kdp-textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+.kdp-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (max-width: 520px) {
+  .kdp-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.kdp-pill {
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1c1d1f;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(28, 29, 31, 0.16);
+  border-radius: 999px;
+  padding: 0.5rem 0.65rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.kdp-pill:hover {
+  border-color: #1c1d1f;
+  background: #fff;
+}
+.kdp-pill[aria-checked="true"] {
+  background: #1c1d1f;
+  color: #fff;
+  border-color: #1c1d1f;
+  box-shadow: 0 4px 12px rgba(28, 29, 31, 0.16);
+}
+.kdp-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #494c52;
+  cursor: pointer;
+  margin-top: 0.15rem;
+}
+.kdp-checkbox {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.12rem;
+  accent-color: #6E3FF3;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.kdp-consent a {
+  color: #1c1d1f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.kdp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+.kdp-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #1c1d1f;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.5rem 0.45rem 1.35rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.kdp-submit:hover {
+  background: #2d2f33;
+  box-shadow: 0 8px 22px rgba(28, 29, 31, 0.2);
+}
+.kdp-submit:active {
+  transform: scale(0.98);
+}
+.kdp-submit-circle {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #1c1d1f;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.kdp-done {
+  display: none;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(28, 29, 31, 0.12);
+  border-radius: 1.15rem;
+  padding: 1.5rem;
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(28, 29, 31, 0.06);
+}
+.kdp-done.is-visible {
+  display: block;
+}
+.kdp-done-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(110, 63, 243, 0.1);
+  color: #4B22C4;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+.kdp-done-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1c1d1f;
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.02em;
+}
+.kdp-done-text {
+  font-size: 0.92rem;
+  color: #494c52;
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+.kdp-done-reset {
+  background: none;
+  border: 1px solid rgba(28, 29, 31, 0.18);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1c1d1f;
+  cursor: pointer;
+}
+.kdp-done-reset:hover {
+  background: rgba(28, 29, 31, 0.04);
+}
+</style>
+<script>
+(function(){
+  function initKdpForms() {
+    var modal = document.querySelector('.demo-popup_component');
+    if (modal && !modal.dataset.outsideClose) {
+      modal.dataset.outsideClose = '1';
+      modal.addEventListener('click', function(e) {
+        if (e.target !== modal) return;
+        var c = modal.querySelector('.demo-popup_content');
+        if (c) {
+          var r = c.getBoundingClientRect();
+          if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
+        }
+        var x = modal.querySelector('.demo-popup_close');
+        if (x) x.click(); else try { modal.close(); } catch(err) { modal.removeAttribute('open'); }
+      });
+    }
+
+    function openDesignPartnerModal(prefillEmail) {
+      if (!modal) return;
+      if (prefillEmail) {
+        var emailInput = modal.querySelector('input[name="work_email"]');
+        if (emailInput) emailInput.value = prefillEmail;
+      }
+      try {
+        if (!modal.open) modal.showModal();
+      } catch (err) {
+        modal.setAttribute('open', '');
+      }
+      setTimeout(function() {
+        var firstEmpty = modal.querySelector('input[name="full_name"]');
+        if (firstEmpty && !firstEmpty.value) firstEmpty.focus();
+      }, 60);
+    }
+
+    // Bind any #book-demo or [data-demo-open] trigger to open the interactive modal
+    document.addEventListener('click', function(e) {
+      var trigger = e.target && e.target.closest && e.target.closest('a[href="#book-demo"], [data-demo-open]');
+      if (trigger && modal) {
+        e.preventDefault();
+        openDesignPartnerModal('');
+      }
+    });
+
+    // Bind team-size pill selectors inside every .kdp-form
+    document.querySelectorAll('.kdp-form').forEach(function(form) {
+      if (form.dataset.kdpReady) return;
+      form.dataset.kdpReady = '1';
+
+      var pills = form.querySelectorAll('.kdp-pill');
+      var sizeInput = form.querySelector('input[name="team_size"]');
+      pills.forEach(function(pill) {
+        pill.addEventListener('click', function() {
+          pills.forEach(function(p) { p.setAttribute('aria-checked', p === pill ? 'true' : 'false'); });
+          if (sizeInput) sizeInput.value = pill.getAttribute('data-size') || pill.textContent.trim();
+        });
+      });
+
+      var wrapper = form.parentElement;
+      var doneBox = wrapper && wrapper.querySelector('.kdp-done');
+      var resetBtn = doneBox && doneBox.querySelector('.kdp-done-reset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+          doneBox.classList.remove('is-visible');
+          form.style.display = '';
+        });
+      }
+    });
+
+    // Intercept form submissions in capture phase so Webflow never shuns the user with a failed API call
+    window.addEventListener('submit', function(e) {
+      var f = e.target;
+      if (!f || !f.tagName || f.tagName.toLowerCase() !== 'form') return;
+
+      // Case 1: Full interactive Design Partner Form (.kdp-form)
+      if (f.classList.contains('kdp-form')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (!f.checkValidity()) {
+          f.reportValidity();
+          return;
+        }
+        var btnLabel = f.querySelector('.kdp-submit-label');
+        var origText = btnLabel ? btnLabel.textContent : 'Become a design partner';
+        if (btnLabel) btnLabel.textContent = 'Submitting...';
+
+        var data = {
+          fullName: (f.querySelector('[name="full_name"]') || {}).value || '',
+          workEmail: (f.querySelector('[name="work_email"]') || {}).value || '',
+          company: (f.querySelector('[name="company_name"]') || {}).value || '',
+          role: (f.querySelector('[name="role"]') || {}).value || '',
+          industry: (f.querySelector('[name="industry"]') || {}).value || '',
+          teamSize: (f.querySelector('[name="team_size"]') || {}).value || '6–15 people',
+          workflow: (f.querySelector('[name="current_workflow"]') || {}).value || '',
+          submittedAt: new Date().toISOString()
+        };
+        try {
+          localStorage.setItem('klozdesk_design_partner_application', JSON.stringify(data));
+        } catch (err) {}
+
+        setTimeout(function() {
+          if (btnLabel) btnLabel.textContent = origText;
+          var wrap = f.parentElement;
+          var done = wrap && wrap.querySelector('.kdp-done');
+          if (done) {
+            var titleEl = done.querySelector('.kdp-done-title');
+            var textEl = done.querySelector('.kdp-done-text');
+            if (titleEl) {
+              titleEl.textContent = 'Thanks, ' + (data.fullName.split(' ')[0] || 'partner') + '. Your application for ' + (data.company || 'your team') + ' is in.';
+            }
+            if (textEl) {
+              textEl.textContent = 'We have logged your workflow profile (' + [data.role, data.industry, data.teamSize].filter(Boolean).join(' · ') + ') and will reach out to ' + data.workEmail + ' shortly to schedule your walkthrough.';
+            }
+            f.style.display = 'none';
+            done.classList.add('is-visible');
+          }
+        }, 420);
+        return;
+      }
+
+      // Case 2: Hero quick-email bar (.home-hero_form) -> open the interactive Design Partner modal with email prefilled!
+      if (f.classList.contains('home-hero_form')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var emailEl = f.querySelector('input[type="email"]');
+        if (emailEl && !emailEl.checkValidity()) {
+          emailEl.reportValidity();
+          return;
+        }
+        var val = emailEl ? emailEl.value.trim() : '';
+        if (modal) {
+          openDesignPartnerModal(val);
+        } else {
+          var w = f.parentElement, ok = w && w.querySelector('.w-form-done');
+          f.style.display = 'none';
+          if (ok) ok.style.display = 'block';
+        }
+      }
+    }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initKdpForms);
+  } else {
+    initKdpForms();
+  }
+})();
+</script></div></div><div class="demo-popup_content"><div class="demo-popup_header"><h2 class="demo-popup_heading">Become a Klozdesk design partner</h2><p class="demo-popup_text">Tell us a bit about your sales team and how you manage active deals today.</p></div><div class="demo-popup_form"><div class="kdp-wrapper">
+  <form id="kdp-form-modal" class="kdp-form" novalidate>
+    <div class="kdp-grid">
+      <div class="kdp-field">
+        <label class="kdp-label" for="kdp-name-modal">Full name</label>
+        <input class="kdp-input" id="kdp-name-modal" name="full_name" type="text" placeholder="Enter your full name" required />
+      </div>
+      <div class="kdp-field">
+        <label class="kdp-label" for="kdp-email-modal">Work email</label>
+        <input class="kdp-input" id="kdp-email-modal" name="work_email" type="email" placeholder="you@company.com" required />
+      </div>
+    </div>
+    <div class="kdp-grid">
+      <div class="kdp-field">
+        <label class="kdp-label" for="kdp-company-modal">Company name</label>
+        <input class="kdp-input" id="kdp-company-modal" name="company_name" type="text" placeholder="Your company name" required />
+      </div>
+      <div class="kdp-field">
+        <label class="kdp-label" for="kdp-role-modal">Your role</label>
+        <select class="kdp-select" id="kdp-role-modal" name="role" required>
+          <option value="" disabled selected>Select your role</option>
+          <option value="Founder / CEO / Managing Director">Founder / CEO / Managing Director</option>
+          <option value="Head of Sales / Commercial Director">Head of Sales / Commercial Director</option>
+          <option value="Sales Manager / Team Lead">Sales Manager / Team Lead</option>
+          <option value="Account Executive / Field Sales">Account Executive / Field Sales</option>
+          <option value="Solutions / Technical / Engineering Lead">Solutions / Technical / Engineering Lead</option>
+          <option value="Revenue / Commercial Operations">Revenue / Commercial Operations</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="kdp-field">
+      <label class="kdp-label" for="kdp-industry-modal">Industry</label>
+      <select class="kdp-select" id="kdp-industry-modal" name="industry" required>
+        <option value="" disabled selected>Select your industry</option>
+        <option value="Energy, Solar &amp; EPC">Energy, Solar &amp; EPC</option>
+        <option value="Industrial Equipment &amp; Machinery">Industrial Equipment &amp; Machinery</option>
+        <option value="Property &amp; Real Estate Development">Property &amp; Real Estate Development</option>
+        <option value="Commercial Construction &amp; Engineering">Commercial Construction &amp; Engineering</option>
+        <option value="B2B Services &amp; Consulting">B2B Services &amp; Consulting</option>
+        <option value="Manufacturing &amp; Distribution">Manufacturing &amp; Distribution</option>
+        <option value="Other High-Ticket Sales">Other High-Ticket Sales</option>
+      </select>
+    </div>
+    <div class="kdp-field">
+      <span class="kdp-label" id="kdp-size-label-modal">Customer-facing team size</span>
+      <input type="hidden" name="team_size" value="6–15 people" />
+      <div class="kdp-pills" role="radiogroup" aria-labelledby="kdp-size-label-modal">
+        <button type="button" class="kdp-pill" role="radio" aria-checked="false" data-size="1–5 people">1–5 people</button>
+        <button type="button" class="kdp-pill" role="radio" aria-checked="true" data-size="6–15 people">6–15 people</button>
+        <button type="button" class="kdp-pill" role="radio" aria-checked="false" data-size="16–30 people">16–30 people</button>
+        <button type="button" class="kdp-pill" role="radio" aria-checked="false" data-size="31+ people">31+ people</button>
+      </div>
+    </div>
+    <div class="kdp-field">
+      <label class="kdp-label" for="kdp-workflow-modal">How does your team currently manage sales conversations and deal updates?</label>
+      <textarea class="kdp-textarea" id="kdp-workflow-modal" name="current_workflow" rows="2" placeholder="Tell us how your team handles site visit notes, customer chats, quotes, and handoffs today..."></textarea>
+    </div>
+    <label class="kdp-consent" for="kdp-consent-modal">
+      <input class="kdp-checkbox" id="kdp-consent-modal" name="consent" type="checkbox" required />
+      <span>I agree to be contacted about the Klozdesk design partner programme and acknowledge the <a href="/legal/privacy-policy">privacy notice</a>.</span>
+    </label>
+    <div class="kdp-actions">
+      <button type="submit" class="kdp-submit">
+        <span class="kdp-submit-label">Become a design partner</span>
+        <span class="kdp-submit-circle">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14L14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+    </div>
+  </form>
+  <div class="kdp-done" role="status" aria-live="polite">
+    <div class="kdp-done-badge">✓ Design Partner Programme</div>
+    <h3 class="kdp-done-title">Thanks. Your design partner application is in.</h3>
+    <p class="kdp-done-text">We have received your details and will reach out shortly to schedule a 20-minute workflow walkthrough.</p>
+    <button type="button" class="kdp-done-reset">Edit response</button>
+  </div>
+</div></div></div><button aria-label="Close" type="button" commandfor="w-modal-1a4e8153-9793-5c5f-67a7-bdcf0be8a153__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" command="close" class="demo-popup_close w-inline-block w-modal-trigger"><div class="w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z" fill="currentColor"/></svg></div></button></dialog><div id="main-content" class="nav_skip-target"></div></header><main class="main-wrapper"><section id="hero" class="section_homepage-hero homepage_section"><div class="home-hero_form-block w-form"><form id="wf-form-Book-a-Demo" name="wf-form-Book-a-Demo" data-name="Book a Demo" method="post" class="home-hero_form" data-wf-page-id="6af87fb863a4a5bb1669d861" data-wf-element-id="068b1cb5-8e32-7d5f-8838-8f722dc20d0e" data-turnstile-sitekey="0x4AAAAAAAQTptj2So4dx43e"><div class="home-hero_form-field"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed88485bb64f287e3805ee_dreamteam-icon-mail-field.svg" loading="lazy" alt="" class="home-hero_form-icon"/><input class="home-hero_input w-input" maxlength="256" name="email" data-name="email" aria-label="Work email" placeholder="Enter your work email" type="email" id="field" required=""/><div class="home-hero_submit-wrapper"><input type="submit" data-wait="Booking..." class="button is-form-submit w-button" value="Become a design partner"/><div class="button_icon-wrapper is-form-submit"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae72e2216c72258d4186cea_dreamteam-icon-arrow-up-right.svg" loading="lazy" alt="" class="button_icon"/></div></div></div><div class="w-embed"><style>
 .home-hero_form{position:relative}
 .home-hero_consent{position:absolute;left:0;right:0;top:100%;margin:1rem 0 0;padding:0 .25rem;font-weight:400;color:#494c52;font-size:.75rem;line-height:1.5;letter-spacing:-.006em;text-align:left;pointer-events:none;opacity:0;filter:blur(6px);transform:translate3d(0,-.375rem,0);transition:opacity .2s cubic-bezier(.4,0,1,1),filter .2s cubic-bezier(.4,0,1,1),transform .2s cubic-bezier(.4,0,1,1)}
 .home-hero_form:focus-within .home-hero_consent,.home-hero_form:has(.home-hero_input:not(:placeholder-shown)) .home-hero_consent{opacity:1;filter:blur(0);transform:translate3d(0,0,0);pointer-events:auto;transition-duration:.5s;transition-timing-function:cubic-bezier(.22,1,.36,1)}

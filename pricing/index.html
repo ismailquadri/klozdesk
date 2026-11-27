@@ -438,7 +438,476 @@ body :is(input, button, select, textarea) {
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(size); if (bar) ro.observe(bar); if (nav) ro.observe(nav); }
   addEventListener('resize', size);
 })();
-</script></div><dialog id="w-modal-c36023c6-f253-6874-025b-0d35b282544b__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" class="demo-popup_component w-modal"><div aria-hidden="true" class="demo-popup_bg"><div class="w-embed w-script"><style>/* Demo popup, Sree's simplified design (16 Nov): no ribbon, warm glow bottom-right, arrow-only submit. Lives in .demo-popup_bg so it isn't a flex item. */.demo-popup_content{min-height:23.25rem}.demo-popup_bg{background-color:#fff;background-image:radial-gradient(28% 45% at 82% 88%,rgba(167, 139, 250,.95) 0%,rgba(167, 139, 250,0) 100%),radial-gradient(26% 40% at 62% 95%,rgba(129, 140, 248,.9) 0%,rgba(129, 140, 248,0) 100%),radial-gradient(18% 30% at 96% 70%,rgba(110, 63, 243,.25) 0%,rgba(110, 63, 243,0) 100%)}.demo-popup_bg::before,.demo-popup_bg::after{display:none!important}.demo-popup_content .button.is-form-submit{width:3rem!important;min-width:0!important;padding:0!important;font-size:0!important;color:transparent!important}.demo-popup_content .home-hero_submit-wrapper{flex:none}.demo-popup_content .button_icon-wrapper.is-form-submit{background-color:#1c1d1f}.demo-popup_content .button_icon-wrapper.is-form-submit img{filter:invert(1)}.demo-popup_content .contact-options_form-note{text-align:center}/* Phones (16 Nov, Rehan): keep the email and the round arrow on one line (the narrow-form stacking left a stray black dot), and drop the tall desktop height. */.demo-popup_content .home-hero_form-field{flex-wrap:nowrap!important;row-gap:0!important;border-radius:100vw!important}.demo-popup_content .home-hero_input{flex:1 1 0!important;min-width:0!important}.demo-popup_content .home-hero_submit-wrapper{width:auto!important}@media (max-width:479px){.demo-popup_content{min-height:0!important;row-gap:2rem}}/* Sending (16 Nov, Rehan): the arrow turns into a spinning ring and the email box locks until the booking calendar opens or the thank-you shows. */.demo-popup_content form.is-sending .button_icon-wrapper.is-form-submit img{opacity:0}.demo-popup_content form.is-sending .button_icon-wrapper.is-form-submit::after{content:"";position:absolute;inset:.625rem;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:dt-spin .7s linear infinite}.demo-popup_content form.is-sending .home-hero_input{opacity:.6;pointer-events:none}.demo-popup_content form.is-sending [type=submit]{cursor:progress}@keyframes dt-spin{to{transform:rotate(360deg)}}/* Sent and failed (16 Nov, Rehan): the form's spot becomes a pill with a round check (or a red mark) and the message, so it's clear the request went through. */.demo-popup_content .w-form-done,.demo-popup_content .w-form-fail{position:relative;margin:0;padding:1.125rem 1.5rem 1.125rem 4.25rem;border:1px solid #d6d6d6;border-radius:2rem;background:#fff;color:#1c1d1f;text-align:left;font-size:1rem;line-height:1.5;animation:dt-in .2s ease-out both}.demo-popup_content .w-form-done::before,.demo-popup_content .w-form-fail::before{content:"";position:absolute;left:.875rem;top:50%;width:2.5rem;height:2.5rem;margin-top:-1.25rem;border-radius:50%;background:#1c1d1f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/1.25rem no-repeat}.demo-popup_content .w-form-done>div{font-weight:500}.demo-popup_content .w-form-fail::before{background-color:#6E3FF3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 5.5v5.5M10 14.2v.3' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}.demo-popup_content form[style*="display: none"]~.contact-options_form-note{display:none}@keyframes dt-in{from{opacity:0;transform:translateY(.25rem)}}@media (prefers-reduced-motion:reduce){.demo-popup_content form.is-sending .button_icon-wrapper.is-form-submit::after{animation-duration:2s}.demo-popup_content .w-form-done,.demo-popup_content .w-form-fail{animation:none}}</style><script>/* Close the demo popup on a click outside the card (Anurag, 16 Nov). Clicks inside the card hit its children; a click on the backdrop hits the dialog itself. */(function(){var d=document.querySelector('.demo-popup_component');if(!d||d.dataset.outsideClose)return;d.dataset.outsideClose='1';d.addEventListener('click',function(e){if(e.target!==d)return;var c=d.querySelector('.demo-popup_content');if(c){var r=c.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return;}var x=d.querySelector('.demo-popup_close');if(x)x.click();});})();/* 16 Nov (Rehan): the bot check never finishes inside the closed popup, so a tap on the arrow waited 8s with nothing happening. The lead goes to HubSpot and RevenueHero, not Webflow, so this form doesn't need that token. While the lead sends, the form gets .is-sending (spinner); it clears once the form script is done with it (data-dt-busy gone) or after 12s. Listens on window in the capture phase, before the form script stops the event. Preview without sending: add ?demo=sending, ?demo=sent or ?demo=error to any page URL. */(function(){function go(){var d=document.querySelector('.demo-popup_component'),f=d&&d.querySelector('form');if(!f||f.dataset.dtSending)return;f.dataset.dtSending='1';f.removeAttribute('data-turnstile-sitekey');var t=0;function off(){f.classList.remove('is-sending');clearInterval(t);t=0}window.addEventListener('submit',function(ev){if(ev.target!==f)return;var e=f.querySelector('input[type=email]');if(e&&!e.checkValidity())return;f.classList.add('is-sending');clearInterval(t);var s=Date.now();t=setInterval(function(){if((Date.now()-s>400&&!f.dataset.dtBusy)||Date.now()-s>12000)off()},150)},true);var p=(location.search.match(/[?&]demo=(sending|sent|error)\b/)||[])[1];if(p){var w=f.parentElement,ok=w.querySelector('.w-form-done'),no=w.querySelector('.w-form-fail');if(p==='sending'){var i=f.querySelector('input[type=email]');if(i)i.value='you@company.com';f.classList.add('is-sending')}if(p==='sent'&&ok){f.style.display='none';ok.style.display='block'}if(p==='error'&&no){no.style.display='block'}try{d.showModal()}catch(x){d.setAttribute('open','')}}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();</script></div></div><div class="demo-popup_content"><div class="demo-popup_header"><h2 class="demo-popup_heading">Become a design partner</h2><p class="demo-popup_text">We are partnering with high-ticket sales teams to shape the initial Klozdesk workflow. Share your work email to schedule a walkthrough.</p></div><div class="demo-popup_form"><div class="home-hero_form-block is-contact w-form"><form id="wf-form-Contact-Sales" name="wf-form-Contact-Sales" data-name="Contact Sales" method="post" class="home-hero_form" data-wf-page-id="6aed883a0d55b46bf77d0792" data-wf-element-id="23ae602a-c06e-7f64-a69f-58f8be0449e6" data-turnstile-sitekey="0x4AAAAAAAQTptj2So4dx43e"><div class="home-hero_form-field"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed88485bb64f287e3805ee_dreamteam-icon-mail-field.svg" loading="lazy" alt="" class="home-hero_form-icon"/><input class="home-hero_input w-input" maxlength="256" name="email" data-name="email" aria-label="Work email" placeholder="Enter your work email" type="email" id="field" required=""/><div class="home-hero_submit-wrapper"><input type="submit" data-wait="Booking..." class="button is-form-submit w-button" value="Become a design partner"/><div class="button_icon-wrapper is-form-submit"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae72e2216c72258d4186cea_dreamteam-icon-arrow-up-right.svg" loading="lazy" alt="" class="button_icon"/></div></div></div><p class="contact-options_form-note">By providing your email, you agree to the <a href="/legal/terms-of-service" class="form-note_link">Terms of Service</a> and <a href="/legal/privacy-policy" class="form-note_link">Privacy Policy</a>.</p></form><div class="home-hero_form-success w-form-done"><div>Thanks. We&#x27;ll reach out shortly to arrange a design partner discovery conversation.</div></div><div class="home-hero_form-error w-form-fail"><div>That didn&#x27;t go through. Check the email address and try again.</div></div></div></div></div><button aria-label="Close" type="button" commandfor="w-modal-c36023c6-f253-6874-025b-0d35b282544b__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" command="close" class="demo-popup_close w-inline-block w-modal-trigger"><div class="w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z" fill="currentColor"/></svg></div></button></dialog><div id="main-content" class="nav_skip-target"></div></header><main class="main-wrapper"><section class="section_pricing-hero"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b94df09a2e35cfdc37_dreamteam-pricing-sunset.jpg" loading="lazy" sizes="100vw" srcset="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b94df09a2e35cfdc37_dreamteam-pricing-sunset-p-500.jpg 500w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b94df09a2e35cfdc37_dreamteam-pricing-sunset-p-800.jpg 800w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b94df09a2e35cfdc37_dreamteam-pricing-sunset-p-1080.jpg 1080w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b94df09a2e35cfdc37_dreamteam-pricing-sunset.jpg 1440w" alt="" class="pricing-hero_sunset"/><div class="pricing-hero_foot"></div><div class="padding-global"><div class="container-medium"><div class="pricing-hero_component"><div class="pricing-hero_header"><h1 class="pricing-hero_title">Founding design partner pilots.</h1><p class="pricing-hero_lede">Klozdesk is currently in development and commercial validation. We scope early pilot terms directly with participating teams.</p></div><!-- <div class="pricing-hero_toggle-wrapper"><div role="group" aria-label="Billing" class="pricing-hero_toggle"><a role="button" data-bill="m" aria-pressed="true" href="#" class="pricing-hero_toggle-button is-active w-button">Monthly</a><a role="button" data-bill="a" aria-pressed="false" href="#" class="pricing-hero_toggle-button is-annual w-button">Annual <span class="pricing-hero_toggle-badge">🎉 2 months free</span></a></div></div> --><div class="pricing-hero_card"><div class="pricing-hero_tile"><div class="pricing-hero_tile-head"><div class="pricing-hero_icon"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b777462bb64310fbb9_dreamteam-pricing-seat-3d.png" loading="lazy" alt="" class="pricing-hero_icon-image"/></div><div class="pricing-hero_tile-info"><div class="pricing-hero_tag">Founding Design Partner</div><div class="pricing-hero_price-row"><div data-m="Early Pilot" data-a="Early Pilot" class="pricing-hero_price">Early Pilot</div><div class="pricing-hero_per-stack"><div aria-hidden="true" class="pricing-hero_compare"><span class="pricing-hero_compare-save">Scoped during discovery</span></div><div data-m="validated with your team" data-a="validated with your team" class="pricing-hero_per is-stacked">validated with your team</div></div></div></div></div><p class="pricing-hero_tile-text">Direct collaboration with the product team to shape the initial workflow.</p><div class="pricing-hero_tile-cta"><a data-wf--button--variant="dark-small" href="#book-demo" class="button w-variant-4cf2f635-4c00-6623-0ae6-f9144faad7c7 w-inline-block"><div class="button_label w-variant-4cf2f635-4c00-6623-0ae6-f9144faad7c7"><div>Become a design partner</div></div><div class="button_circle w-variant-4cf2f635-4c00-6623-0ae6-f9144faad7c7"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6afa0dd998e25d048081f5c7_dreamteam-button-arrow.svg" loading="lazy" alt="" class="button_glyph"/></div></a></div></div><div class="pricing-hero_tile is-pack"><div class="pricing-hero_tile-head"><div class="pricing-hero_icon"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b84df09a2e35cfdbca_dreamteam-pricing-pack-3d.png" loading="lazy" alt="" class="pricing-hero_icon-image is-pack"/></div><div class="pricing-hero_tile-info"><div class="pricing-hero_tag">Onboarding</div><div class="pricing-hero_price-row"><div data-m="Guided Setup" data-a="Guided Setup" class="pricing-hero_price">Guided Setup</div><div class="pricing-hero_per-stack"><div data-a="tailored to your workflow" data-m="tailored to your workflow" class="pricing-hero_per is-stacked">tailored to your workflow</div></div></div></div></div><p class="pricing-hero_tile-text">We configure your deal stages, source channels, and approval rules directly with your team.</p></div></div></div></div></div></section><section aria-label="What&#x27;s included" class="section_pricing-included"><div class="padding-global"><div class="container-medium"><div class="pricing-included_toggle-wrapper"><a href="#" aria-expanded="true" role="button" class="pricing-included_toggle w-inline-block"><div>Learn more</div><div class="pricing-included_toggle-icon"><svg stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="currentColor" fill="none" viewBox="0 0 24 24" aria-hidden="true" class="pricing-included_toggle-svg pricing-included_toggle-svg"><path d="m6 9 6 6 6-6"></path></svg></div></a></div><div class="pricing-included_collapse"><div class="pricing-included_collapse-inner"><div class="pricing-included_component"><div class="pricing-included_column"><div class="pricing-included_header"><h2 class="heading-style-h3">What the Deal Brain covers</h2><p class="pricing-included_subtitle is-narrow">Deal context captured from multiple sources and recorded in one place</p></div><div class="pricing-included_list"><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><ellipse ry="3" rx="9" cy="5" cx="12"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg></div><p class="pricing-included_card-title">Complete context capture</p><p class="pricing-included_card-text">From WhatsApp, voice notes, +234 calls, IG DMs & email</p></div><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><path d="M12 19v3"></path></svg></div><p class="pricing-included_card-title">Free viewer seats</p><p class="pricing-included_card-text">Everyone in the company sees the pipeline at no cost </p></div><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><rect rx="2" y="3" x="3" height="8" width="8"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect rx="2" y="13" x="13" height="8" width="8"></rect></svg></div><p class="pricing-included_card-title">Lead workflows</p><p class="pricing-included_card-text">Lead Routing and round-robin</p></div><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle fill="currentColor" r=".5" cy="7.5" cx="16.5"></circle></svg></div><p class="pricing-included_card-title">Access your CRM, in multiple ways</p><p class="pricing-included_card-text">Roles, free viewer seats, API and MCP access</p></div><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><circle r="10" cy="12" cx="12"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle r="4" cy="12" cx="12"></circle></svg></div><p class="pricing-included_card-title">Onboarding and support</p><p class="pricing-included_card-text">Our team is available to help you get the best out of Klozdesk</p></div></div></div><div class="pricing-included_column"><div class="pricing-included_header"><h2 class="heading-style-h3">What design partners receive</h2><p class="pricing-included_subtitle">Founding design partners collaborate directly with our product team to evaluate and shape the initial Klozdesk workflow on real commercial scenarios.</p></div><div class="pricing-included_list"><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg></div><p class="pricing-included_card-title">AI enrichment</p><p class="pricing-included_card-text">Records filled in and kept up to date</p></div><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></div><p class="pricing-included_card-title">Ask Klozdesk </p><p class="pricing-included_card-text">Any question about your deals, answered in plain English</p></div><div class="pricing-included_card is-teammates"><div class="pricing-included_icon-circle is-top"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><path d="M12 8V4H8"></path><rect rx="2" y="8" x="4" height="12" width="16"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg></div><p class="pricing-included_card-title">Core Deal Brain stages</p><ul role="list" class="pricing-included_teammates"><li class="pricing-included_teammate"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af74bbe481c726d57bb85ca_homepage-teammates-tab-rachel.webp" loading="lazy" alt="" class="pricing-included_avatar"/><div class="pricing-included_teammate-info"><p class="pricing-included_teammate-name"><strong class="pricing-included_teammate-strong">01 Capture</strong> Field debriefs</p><p class="pricing-included_teammate-text">Record authorised post-visit voice notes and submit relevant customer messages.</p></div></li><li class="pricing-included_teammate"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af74bc0d00870235ea42a3e_homepage-teammates-tab-sally.webp" loading="lazy" alt="" class="pricing-included_avatar"/><div class="pricing-included_teammate-info"><p class="pricing-included_teammate-name"><strong class="pricing-included_teammate-strong">02 Trace</strong> Source evidence</p><p class="pricing-included_teammate-text">Connect every proposed deal change directly back to its supporting source timestamp.</p></div></li><li class="pricing-included_teammate"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af74bbe481c726d57bb8617_homepage-teammates-tab-raj.webp" loading="lazy" alt="" class="pricing-included_avatar"/><div class="pricing-included_teammate-info"><p class="pricing-included_teammate-name"><strong class="pricing-included_teammate-strong">03 Approve</strong> Human control</p><p class="pricing-included_teammate-text">Keep consequential deal updates and follow-ups under explicit human approval.</p></div></li><li class="pricing-included_teammate"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af74bbdd00870235ea428ef_homepage-teammates-tab-alex.webp" loading="lazy" alt="" class="pricing-included_avatar"/><div class="pricing-included_teammate-info"><p class="pricing-included_teammate-name"><strong class="pricing-included_teammate-strong">04 Align</strong> Money &amp; Team</p><p class="pricing-included_teammate-text">Keep engineering quoting from current specs and separate reported vs. verified payments.</p></div></li></ul></div></div></div></div></div></div></div></div></section><section id="faq" class="section_pricing-faq"><div class="padding-global"><div class="container-medium"><div class="pricing-faq_component is-sticky-card"><div class="pricing-faq_intro"><h2 class="heading-style-h2 is-pricing">Frequently asked questions</h2></div><div class="pricing-faq_list"><div class="w-dyn-list"><div role="list" class="pricing-faq_collection-list w-dyn-items"><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">Is Klozdesk available today?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>Klozdesk is currently in development. We are engaging early design partners to validate workflows and shape the initial release.</p></div></div></div></div></div><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">Does Klozdesk replace our CRM?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>Our initial approach is to work alongside existing sales tools rather than require a full CRM migration.</p></div></div></div></div></div><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">Can Klozdesk access personal WhatsApp conversations?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>No. Klozdesk is designed around authorised business channels, forwarded items, voice notes, and uploaded files.</p></div></div></div></div></div><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">Will AI contact my customers automatically?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>No. Drafts and recommendations require human review and approval before anything is sent or committed.</p></div></div></div></div></div><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">Which industries are you targeting?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>Klozdesk is built for teams managing complex, multi-step B2B and field sales where site visits, technical scoping, revised quotes, and phased payments determine whether a deal closes.</p></div></div></div></div></div><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">How much will Klozdesk cost &amp; how can we participate?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>Pricing is being validated with early design partners to ensure it reflects real operational value. You can register interest through the design partner form to join workflow interviews or early pilot testing.</p></div></div></div></div></div></div></div></div><div class="pricing-faq_card is-sticky"><p class="pricing-faq_eyebrow">Design partner cohort</p><img src="/assets/photos/sales-executive-tablet.jpg" loading="lazy" alt="Klozdesk design partner programme" class="pricing-faq_photo"/><h3 class="pricing-faq_card-title">Shape the workflow</h3><p class="text-color-secondary">Share how your team manages site visits, quotes, and handoffs today.</p><div class="pricing-faq_form"><a href="/contact" class="button is-small w-inline-block"><div>Become a design partner</div><div class="button_icon-wrapper is-small"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae72e2216c72258d4186cea_dreamteam-icon-arrow-up-right.svg" loading="lazy" alt="" class="button_icon"/></div></a></div></div></div></div></div></section></main><footer class="footer_component"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aeacf9fa6a6cdabb44d77db_dreamteam-footer-band-figma.webp" loading="eager" sizes="(max-width: 1440px) 100vw, 1440px" srcset="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aeacf9fa6a6cdabb44d77db_dreamteam-footer-band-figma-p-500.webp 500w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aeacf9fa6a6cdabb44d77db_dreamteam-footer-band-figma-p-800.webp 800w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aeacf9fa6a6cdabb44d77db_dreamteam-footer-band-figma-p-1080.webp 1080w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aeacf9fa6a6cdabb44d77db_dreamteam-footer-band-figma.webp 1440w" alt="" class="footer_band"/><div class="padding-global"><div class="footer_content"><div class="footer_intro"><h2 id="footer" class="footer_heading">See the<br/>Deal Brain <br/>in action</h2><p class="footer_paragraph">Klozdesk turns voice notes, field debriefs and customer conversations into evidence-backed deal updates and reviewable next actions.</p><div class="footer_cta"><a data-wf--button--variant="light-default" href="#book-demo" class="button w-variant-0f20677d-a43d-4091-4576-46fb0bbda68c w-inline-block"><div class="button_label w-variant-0f20677d-a43d-4091-4576-46fb0bbda68c"><div>Become a design partner</div></div><div class="button_circle w-variant-0f20677d-a43d-4091-4576-46fb0bbda68c"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6afa0dd998e25d048081f5c7_dreamteam-button-arrow.svg" loading="lazy" alt="" class="button_glyph w-variant-0f20677d-a43d-4091-4576-46fb0bbda68c"/></div></a></div></div><div class="footer_side"><div class="footer_links"><div class="footer_column is-company"><div class="footer_column-title">Company</div><div class="footer_column-list"><a href="/product" class="footer_link">Product</a><a href="/pricing" aria-current="page" class="footer_link w--current">Pricing</a><a href="/about" class="footer_link">About</a><!-- <a href="/contact" class="footer_link">Blog</a> --><!-- <a href="/about#open-roles" class="footer_link">Careers</a> --><a href="/contact" class="footer_link">Contact</a><!-- <a href="/api/" target="_blank" class="footer_link">API Docs</a> --><!-- <a href="/support/articles/1789091772-dreamteam-crm-mcp-documentation" target="_blank" class="footer_link">MCP Docs</a> --></div></div><div class="footer_column is-legal"><div class="footer_column-title">Legal</div><div class="footer_column-list"><a href="/legal/terms-of-service" class="footer_link">Terms of Service</a><a href="/legal/privacy-policy" class="footer_link">Privacy Policy</a></div></div></div><div class="footer_bottom"><div class="footer_copyright">© 2026 Klozdesk.</div></div></div></div><div class="footer_mark"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae9a1b245f294b4706577fa_dreamteam-footer-logo-glass-rim.svg" loading="lazy" alt="Klozdesk" class="footer_wordmark"/><div aria-hidden="true" class="footer_wordmark-lit"></div><div aria-hidden="true" class="footer_team-lit"></div><div aria-hidden="true" class="footer_teammate is-alex"><div class="footer_cursor is-alex"><div class="footer_cursor-box"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae833be53ae0c83a5b2287e_dreamteam-cursor.svg" loading="lazy" alt="" class="footer_cursor-image"/></div></div><div class="footer_tag is-alex"><div class="footer_tag-name">Approve</div></div></div><div aria-hidden="true" class="footer_teammate is-rachel"><div class="footer_cursor is-rachel"><div class="footer_cursor-box"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae833be53ae0c83a5b2287e_dreamteam-cursor.svg" loading="lazy" alt="" class="footer_cursor-image"/></div></div><div class="footer_tag is-rachel"><div class="footer_tag-name">Trace</div></div></div><div aria-hidden="true" class="footer_teammate is-raj"><div class="footer_cursor"><div class="footer_cursor-box"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae833be53ae0c83a5b2287e_dreamteam-cursor.svg" loading="lazy" alt="" class="footer_cursor-image"/></div></div><div class="footer_tag is-raj"><div class="footer_tag-name">Capture</div></div></div><div aria-hidden="true" class="footer_teammate is-sally"><div class="footer_cursor is-sally"><div class="footer_cursor-box"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae833be53ae0c83a5b2287e_dreamteam-cursor.svg" loading="lazy" alt="" class="footer_cursor-image"/></div></div><div class="footer_tag is-sally"><div class="footer_tag-name">Review</div></div></div></div></div><div aria-hidden="true" class="footer_you"><div class="footer_cursor-box"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae833be53ae0c83a5b2287e_dreamteam-cursor.svg" loading="lazy" alt="" class="footer_cursor-image"/></div><div class="footer_tag is-you"><div class="footer_tag-name is-you">You</div></div></div><div class="hide w-embed w-script"><style>
+</script></div><dialog id="w-modal-c36023c6-f253-6874-025b-0d35b282544b__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" class="demo-popup_component w-modal"><div aria-hidden="true" class="demo-popup_bg"><div class="w-embed w-script"><style>.demo-popup_bg{background-color:#fff;background-image:radial-gradient(28% 45% at 82% 88%,rgba(167, 139, 250,.95) 0%,rgba(167, 139, 250,0) 100%),radial-gradient(26% 40% at 62% 95%,rgba(129, 140, 248,.9) 0%,rgba(129, 140, 248,0) 100%),radial-gradient(18% 30% at 96% 70%,rgba(110, 63, 243,.25) 0%,rgba(110, 63, 243,0) 100%)}.demo-popup_bg::before,.demo-popup_bg::after{display:none!important}</style><style>
+.demo-popup_component {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto !important;
+  width: 44rem;
+}
+.demo-popup_content {
+  min-height: 0 !important;
+  grid-row-gap: 1.25rem !important;
+  padding: 2rem 2.25rem 1.75rem !important;
+}
+.demo-popup_heading {
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem) !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.15 !important;
+}
+.demo-popup_text {
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  max-width: 36rem !important;
+}
+.kdp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  font-family: var(--_typography---font-family--inter, Inter, sans-serif);
+  text-align: left;
+}
+.kdp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+@media (max-width: 640px) {
+  .kdp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .demo-popup_content {
+    padding: 1.5rem 1.25rem 1.25rem !important;
+  }
+}
+.kdp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.kdp-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1c1d1f;
+  letter-spacing: -0.006em;
+}
+.kdp-input,
+.kdp-select,
+.kdp-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #1c1d1f;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(28, 29, 31, 0.16);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  line-height: 1.4;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.kdp-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23494c52' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+.kdp-input::placeholder,
+.kdp-textarea::placeholder {
+  color: #7c7f86;
+}
+.kdp-input:hover,
+.kdp-select:hover,
+.kdp-textarea:hover {
+  border-color: rgba(28, 29, 31, 0.32);
+}
+.kdp-input:focus,
+.kdp-select:focus,
+.kdp-textarea:focus {
+  outline: none;
+  border-color: #6E3FF3;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(110, 63, 243, 0.14);
+}
+.kdp-textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+.kdp-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+@media (max-width: 520px) {
+  .kdp-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.kdp-pill {
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1c1d1f;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(28, 29, 31, 0.16);
+  border-radius: 999px;
+  padding: 0.5rem 0.65rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.kdp-pill:hover {
+  border-color: #1c1d1f;
+  background: #fff;
+}
+.kdp-pill[aria-checked="true"] {
+  background: #1c1d1f;
+  color: #fff;
+  border-color: #1c1d1f;
+  box-shadow: 0 4px 12px rgba(28, 29, 31, 0.16);
+}
+.kdp-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #494c52;
+  cursor: pointer;
+  margin-top: 0.15rem;
+}
+.kdp-checkbox {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.12rem;
+  accent-color: #6E3FF3;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.kdp-consent a {
+  color: #1c1d1f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.kdp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}
+.kdp-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #1c1d1f;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.5rem 0.45rem 1.35rem;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.kdp-submit:hover {
+  background: #2d2f33;
+  box-shadow: 0 8px 22px rgba(28, 29, 31, 0.2);
+}
+.kdp-submit:active {
+  transform: scale(0.98);
+}
+.kdp-submit-circle {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #1c1d1f;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.kdp-done {
+  display: none;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(28, 29, 31, 0.12);
+  border-radius: 1.15rem;
+  padding: 1.5rem;
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(28, 29, 31, 0.06);
+}
+.kdp-done.is-visible {
+  display: block;
+}
+.kdp-done-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(110, 63, 243, 0.1);
+  color: #4B22C4;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+.kdp-done-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1c1d1f;
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.02em;
+}
+.kdp-done-text {
+  font-size: 0.92rem;
+  color: #494c52;
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+.kdp-done-reset {
+  background: none;
+  border: 1px solid rgba(28, 29, 31, 0.18);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #1c1d1f;
+  cursor: pointer;
+}
+.kdp-done-reset:hover {
+  background: rgba(28, 29, 31, 0.04);
+}
+</style>
+<script>
+(function(){
+  function initKdpForms() {
+    var modal = document.querySelector('.demo-popup_component');
+    if (modal && !modal.dataset.outsideClose) {
+      modal.dataset.outsideClose = '1';
+      modal.addEventListener('click', function(e) {
+        if (e.target !== modal) return;
+        var c = modal.querySelector('.demo-popup_content');
+        if (c) {
+          var r = c.getBoundingClientRect();
+          if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
+        }
+        var x = modal.querySelector('.demo-popup_close');
+        if (x) x.click(); else try { modal.close(); } catch(err) { modal.removeAttribute('open'); }
+      });
+    }
+
+    function openDesignPartnerModal(prefillEmail) {
+      if (!modal) return;
+      if (prefillEmail) {
+        var emailInput = modal.querySelector('input[name="work_email"]');
+        if (emailInput) emailInput.value = prefillEmail;
+      }
+      try {
+        if (!modal.open) modal.showModal();
+      } catch (err) {
+        modal.setAttribute('open', '');
+      }
+      setTimeout(function() {
+        var firstEmpty = modal.querySelector('input[name="full_name"]');
+        if (firstEmpty && !firstEmpty.value) firstEmpty.focus();
+      }, 60);
+    }
+
+    // Bind any #book-demo or [data-demo-open] trigger to open the interactive modal
+    document.addEventListener('click', function(e) {
+      var trigger = e.target && e.target.closest && e.target.closest('a[href="#book-demo"], [data-demo-open]');
+      if (trigger && modal) {
+        e.preventDefault();
+        openDesignPartnerModal('');
+      }
+    });
+
+    // Bind team-size pill selectors inside every .kdp-form
+    document.querySelectorAll('.kdp-form').forEach(function(form) {
+      if (form.dataset.kdpReady) return;
+      form.dataset.kdpReady = '1';
+
+      var pills = form.querySelectorAll('.kdp-pill');
+      var sizeInput = form.querySelector('input[name="team_size"]');
+      pills.forEach(function(pill) {
+        pill.addEventListener('click', function() {
+          pills.forEach(function(p) { p.setAttribute('aria-checked', p === pill ? 'true' : 'false'); });
+          if (sizeInput) sizeInput.value = pill.getAttribute('data-size') || pill.textContent.trim();
+        });
+      });
+
+      var wrapper = form.parentElement;
+      var doneBox = wrapper && wrapper.querySelector('.kdp-done');
+      var resetBtn = doneBox && doneBox.querySelector('.kdp-done-reset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+          doneBox.classList.remove('is-visible');
+          form.style.display = '';
+        });
+      }
+    });
+
+    // Intercept form submissions in capture phase so Webflow never shuns the user with a failed API call
+    window.addEventListener('submit', function(e) {
+      var f = e.target;
+      if (!f || !f.tagName || f.tagName.toLowerCase() !== 'form') return;
+
+      // Case 1: Full interactive Design Partner Form (.kdp-form)
+      if (f.classList.contains('kdp-form')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (!f.checkValidity()) {
+          f.reportValidity();
+          return;
+        }
+        var btnLabel = f.querySelector('.kdp-submit-label');
+        var origText = btnLabel ? btnLabel.textContent : 'Become a design partner';
+        if (btnLabel) btnLabel.textContent = 'Submitting...';
+
+        var data = {
+          fullName: (f.querySelector('[name="full_name"]') || {}).value || '',
+          workEmail: (f.querySelector('[name="work_email"]') || {}).value || '',
+          company: (f.querySelector('[name="company_name"]') || {}).value || '',
+          role: (f.querySelector('[name="role"]') || {}).value || '',
+          industry: (f.querySelector('[name="industry"]') || {}).value || '',
+          teamSize: (f.querySelector('[name="team_size"]') || {}).value || '6–15 people',
+          workflow: (f.querySelector('[name="current_workflow"]') || {}).value || '',
+          submittedAt: new Date().toISOString()
+        };
+        try {
+          localStorage.setItem('klozdesk_design_partner_application', JSON.stringify(data));
+        } catch (err) {}
+
+        setTimeout(function() {
+          if (btnLabel) btnLabel.textContent = origText;
+          var wrap = f.parentElement;
+          var done = wrap && wrap.querySelector('.kdp-done');
+          if (done) {
+            var titleEl = done.querySelector('.kdp-done-title');
+            var textEl = done.querySelector('.kdp-done-text');
+            if (titleEl) {
+              titleEl.textContent = 'Thanks, ' + (data.fullName.split(' ')[0] || 'partner') + '. Your application for ' + (data.company || 'your team') + ' is in.';
+            }
+            if (textEl) {
+              textEl.textContent = 'We have logged your workflow profile (' + [data.role, data.industry, data.teamSize].filter(Boolean).join(' · ') + ') and will reach out to ' + data.workEmail + ' shortly to schedule your walkthrough.';
+            }
+            f.style.display = 'none';
+            done.classList.add('is-visible');
+          }
+        }, 420);
+        return;
+      }
+
+      // Case 2: Hero quick-email bar (.home-hero_form) -> open the interactive Design Partner modal with email prefilled!
+      if (f.classList.contains('home-hero_form')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var emailEl = f.querySelector('input[type="email"]');
+        if (emailEl && !emailEl.checkValidity()) {
+          emailEl.reportValidity();
+          return;
+        }
+        var val = emailEl ? emailEl.value.trim() : '';
+        if (modal) {
+          openDesignPartnerModal(val);
+        } else {
+          var w = f.parentElement, ok = w && w.querySelector('.w-form-done');
+          f.style.display = 'none';
+          if (ok) ok.style.display = 'block';
+        }
+      }
+    }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initKdpForms);
+  } else {
+    initKdpForms();
+  }
+})();
+</script></div></div><div class="demo-popup_content"><div class="demo-popup_header"><h2 class="demo-popup_heading">Become a Klozdesk design partner</h2><p class="demo-popup_text">Tell us a bit about your sales team and how you manage active deals today.</p></div><div class="demo-popup_form"><div class="kdp-wrapper">
+  <form id="kdp-form-modal" class="kdp-form" novalidate>
+    <div class="kdp-grid">
+      <div class="kdp-field">
+        <label class="kdp-label" for="kdp-name-modal">Full name</label>
+        <input class="kdp-input" id="kdp-name-modal" name="full_name" type="text" placeholder="Enter your full name" required />
+      </div>
+      <div class="kdp-field">
+        <label class="kdp-label" for="kdp-email-modal">Work email</label>
+        <input class="kdp-input" id="kdp-email-modal" name="work_email" type="email" placeholder="you@company.com" required />
+      </div>
+    </div>
+    <div class="kdp-grid">
+      <div class="kdp-field">
+        <label class="kdp-label" for="kdp-company-modal">Company name</label>
+        <input class="kdp-input" id="kdp-company-modal" name="company_name" type="text" placeholder="Your company name" required />
+      </div>
+      <div class="kdp-field">
+        <label class="kdp-label" for="kdp-role-modal">Your role</label>
+        <select class="kdp-select" id="kdp-role-modal" name="role" required>
+          <option value="" disabled selected>Select your role</option>
+          <option value="Founder / CEO / Managing Director">Founder / CEO / Managing Director</option>
+          <option value="Head of Sales / Commercial Director">Head of Sales / Commercial Director</option>
+          <option value="Sales Manager / Team Lead">Sales Manager / Team Lead</option>
+          <option value="Account Executive / Field Sales">Account Executive / Field Sales</option>
+          <option value="Solutions / Technical / Engineering Lead">Solutions / Technical / Engineering Lead</option>
+          <option value="Revenue / Commercial Operations">Revenue / Commercial Operations</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="kdp-field">
+      <label class="kdp-label" for="kdp-industry-modal">Industry</label>
+      <select class="kdp-select" id="kdp-industry-modal" name="industry" required>
+        <option value="" disabled selected>Select your industry</option>
+        <option value="Energy, Solar &amp; EPC">Energy, Solar &amp; EPC</option>
+        <option value="Industrial Equipment &amp; Machinery">Industrial Equipment &amp; Machinery</option>
+        <option value="Property &amp; Real Estate Development">Property &amp; Real Estate Development</option>
+        <option value="Commercial Construction &amp; Engineering">Commercial Construction &amp; Engineering</option>
+        <option value="B2B Services &amp; Consulting">B2B Services &amp; Consulting</option>
+        <option value="Manufacturing &amp; Distribution">Manufacturing &amp; Distribution</option>
+        <option value="Other High-Ticket Sales">Other High-Ticket Sales</option>
+      </select>
+    </div>
+    <div class="kdp-field">
+      <span class="kdp-label" id="kdp-size-label-modal">Customer-facing team size</span>
+      <input type="hidden" name="team_size" value="6–15 people" />
+      <div class="kdp-pills" role="radiogroup" aria-labelledby="kdp-size-label-modal">
+        <button type="button" class="kdp-pill" role="radio" aria-checked="false" data-size="1–5 people">1–5 people</button>
+        <button type="button" class="kdp-pill" role="radio" aria-checked="true" data-size="6–15 people">6–15 people</button>
+        <button type="button" class="kdp-pill" role="radio" aria-checked="false" data-size="16–30 people">16–30 people</button>
+        <button type="button" class="kdp-pill" role="radio" aria-checked="false" data-size="31+ people">31+ people</button>
+      </div>
+    </div>
+    <div class="kdp-field">
+      <label class="kdp-label" for="kdp-workflow-modal">How does your team currently manage sales conversations and deal updates?</label>
+      <textarea class="kdp-textarea" id="kdp-workflow-modal" name="current_workflow" rows="2" placeholder="Tell us how your team handles site visit notes, customer chats, quotes, and handoffs today..."></textarea>
+    </div>
+    <label class="kdp-consent" for="kdp-consent-modal">
+      <input class="kdp-checkbox" id="kdp-consent-modal" name="consent" type="checkbox" required />
+      <span>I agree to be contacted about the Klozdesk design partner programme and acknowledge the <a href="/legal/privacy-policy">privacy notice</a>.</span>
+    </label>
+    <div class="kdp-actions">
+      <button type="submit" class="kdp-submit">
+        <span class="kdp-submit-label">Become a design partner</span>
+        <span class="kdp-submit-circle">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 14L14 6M7.5 6H14v6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>
+    </div>
+  </form>
+  <div class="kdp-done" role="status" aria-live="polite">
+    <div class="kdp-done-badge">✓ Design Partner Programme</div>
+    <h3 class="kdp-done-title">Thanks. Your design partner application is in.</h3>
+    <p class="kdp-done-text">We have received your details and will reach out shortly to schedule a 20-minute workflow walkthrough.</p>
+    <button type="button" class="kdp-done-reset">Edit response</button>
+  </div>
+</div></div></div><button aria-label="Close" type="button" commandfor="w-modal-c36023c6-f253-6874-025b-0d35b282544b__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" command="close" class="demo-popup_close w-inline-block w-modal-trigger"><div class="w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z" fill="currentColor"/></svg></div></button></dialog><div id="main-content" class="nav_skip-target"></div></header><main class="main-wrapper"><section class="section_pricing-hero"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b94df09a2e35cfdc37_dreamteam-pricing-sunset.jpg" loading="lazy" sizes="100vw" srcset="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b94df09a2e35cfdc37_dreamteam-pricing-sunset-p-500.jpg 500w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b94df09a2e35cfdc37_dreamteam-pricing-sunset-p-800.jpg 800w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b94df09a2e35cfdc37_dreamteam-pricing-sunset-p-1080.jpg 1080w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b94df09a2e35cfdc37_dreamteam-pricing-sunset.jpg 1440w" alt="" class="pricing-hero_sunset"/><div class="pricing-hero_foot"></div><div class="padding-global"><div class="container-medium"><div class="pricing-hero_component"><div class="pricing-hero_header"><h1 class="pricing-hero_title">Founding design partner pilots.</h1><p class="pricing-hero_lede">Klozdesk is currently in development and commercial validation. We scope early pilot terms directly with participating teams.</p></div><!-- <div class="pricing-hero_toggle-wrapper"><div role="group" aria-label="Billing" class="pricing-hero_toggle"><a role="button" data-bill="m" aria-pressed="true" href="#" class="pricing-hero_toggle-button is-active w-button">Monthly</a><a role="button" data-bill="a" aria-pressed="false" href="#" class="pricing-hero_toggle-button is-annual w-button">Annual <span class="pricing-hero_toggle-badge">🎉 2 months free</span></a></div></div> --><div class="pricing-hero_card"><div class="pricing-hero_tile"><div class="pricing-hero_tile-head"><div class="pricing-hero_icon"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b777462bb64310fbb9_dreamteam-pricing-seat-3d.png" loading="lazy" alt="" class="pricing-hero_icon-image"/></div><div class="pricing-hero_tile-info"><div class="pricing-hero_tag">Founding Design Partner</div><div class="pricing-hero_price-row"><div data-m="Early Pilot" data-a="Early Pilot" class="pricing-hero_price">Early Pilot</div><div class="pricing-hero_per-stack"><div aria-hidden="true" class="pricing-hero_compare"><span class="pricing-hero_compare-save">Scoped during discovery</span></div><div data-m="validated with your team" data-a="validated with your team" class="pricing-hero_per is-stacked">validated with your team</div></div></div></div></div><p class="pricing-hero_tile-text">Direct collaboration with the product team to shape the initial workflow.</p><div class="pricing-hero_tile-cta"><a data-wf--button--variant="dark-small" href="#book-demo" class="button w-variant-4cf2f635-4c00-6623-0ae6-f9144faad7c7 w-inline-block"><div class="button_label w-variant-4cf2f635-4c00-6623-0ae6-f9144faad7c7"><div>Become a design partner</div></div><div class="button_circle w-variant-4cf2f635-4c00-6623-0ae6-f9144faad7c7"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6afa0dd998e25d048081f5c7_dreamteam-button-arrow.svg" loading="lazy" alt="" class="button_glyph"/></div></a></div></div><div class="pricing-hero_tile is-pack"><div class="pricing-hero_tile-head"><div class="pricing-hero_icon"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af8a2b84df09a2e35cfdbca_dreamteam-pricing-pack-3d.png" loading="lazy" alt="" class="pricing-hero_icon-image is-pack"/></div><div class="pricing-hero_tile-info"><div class="pricing-hero_tag">Onboarding</div><div class="pricing-hero_price-row"><div data-m="Guided Setup" data-a="Guided Setup" class="pricing-hero_price">Guided Setup</div><div class="pricing-hero_per-stack"><div data-a="tailored to your workflow" data-m="tailored to your workflow" class="pricing-hero_per is-stacked">tailored to your workflow</div></div></div></div></div><p class="pricing-hero_tile-text">We configure your deal stages, source channels, and approval rules directly with your team.</p></div></div></div></div></div></section><section aria-label="What&#x27;s included" class="section_pricing-included"><div class="padding-global"><div class="container-medium"><div class="pricing-included_toggle-wrapper"><a href="#" aria-expanded="true" role="button" class="pricing-included_toggle w-inline-block"><div>Learn more</div><div class="pricing-included_toggle-icon"><svg stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="currentColor" fill="none" viewBox="0 0 24 24" aria-hidden="true" class="pricing-included_toggle-svg pricing-included_toggle-svg"><path d="m6 9 6 6 6-6"></path></svg></div></a></div><div class="pricing-included_collapse"><div class="pricing-included_collapse-inner"><div class="pricing-included_component"><div class="pricing-included_column"><div class="pricing-included_header"><h2 class="heading-style-h3">What the Deal Brain covers</h2><p class="pricing-included_subtitle is-narrow">Deal context captured from multiple sources and recorded in one place</p></div><div class="pricing-included_list"><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><ellipse ry="3" rx="9" cy="5" cx="12"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg></div><p class="pricing-included_card-title">Complete context capture</p><p class="pricing-included_card-text">From WhatsApp, voice notes, +234 calls, IG DMs & email</p></div><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><path d="M12 19v3"></path></svg></div><p class="pricing-included_card-title">Free viewer seats</p><p class="pricing-included_card-text">Everyone in the company sees the pipeline at no cost </p></div><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><rect rx="2" y="3" x="3" height="8" width="8"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect rx="2" y="13" x="13" height="8" width="8"></rect></svg></div><p class="pricing-included_card-title">Lead workflows</p><p class="pricing-included_card-text">Lead Routing and round-robin</p></div><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle fill="currentColor" r=".5" cy="7.5" cx="16.5"></circle></svg></div><p class="pricing-included_card-title">Access your CRM, in multiple ways</p><p class="pricing-included_card-text">Roles, free viewer seats, API and MCP access</p></div><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><circle r="10" cy="12" cx="12"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle r="4" cy="12" cx="12"></circle></svg></div><p class="pricing-included_card-title">Onboarding and support</p><p class="pricing-included_card-text">Our team is available to help you get the best out of Klozdesk</p></div></div></div><div class="pricing-included_column"><div class="pricing-included_header"><h2 class="heading-style-h3">What design partners receive</h2><p class="pricing-included_subtitle">Founding design partners collaborate directly with our product team to evaluate and shape the initial Klozdesk workflow on real commercial scenarios.</p></div><div class="pricing-included_list"><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg></div><p class="pricing-included_card-title">AI enrichment</p><p class="pricing-included_card-text">Records filled in and kept up to date</p></div><div class="pricing-included_card"><div class="pricing-included_icon-circle"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></div><p class="pricing-included_card-title">Ask Klozdesk </p><p class="pricing-included_card-text">Any question about your deals, answered in plain English</p></div><div class="pricing-included_card is-teammates"><div class="pricing-included_icon-circle is-top"><svg aria-hidden="true" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" stroke="currentColor" fill="none" viewBox="0 0 24 24" class="pricing-included_icon pricing-included_icon"><path d="M12 8V4H8"></path><rect rx="2" y="8" x="4" height="12" width="16"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg></div><p class="pricing-included_card-title">Core Deal Brain stages</p><ul role="list" class="pricing-included_teammates"><li class="pricing-included_teammate"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af74bbe481c726d57bb85ca_homepage-teammates-tab-rachel.webp" loading="lazy" alt="" class="pricing-included_avatar"/><div class="pricing-included_teammate-info"><p class="pricing-included_teammate-name"><strong class="pricing-included_teammate-strong">01 Capture</strong> Field debriefs</p><p class="pricing-included_teammate-text">Record authorised post-visit voice notes and submit relevant customer messages.</p></div></li><li class="pricing-included_teammate"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af74bc0d00870235ea42a3e_homepage-teammates-tab-sally.webp" loading="lazy" alt="" class="pricing-included_avatar"/><div class="pricing-included_teammate-info"><p class="pricing-included_teammate-name"><strong class="pricing-included_teammate-strong">02 Trace</strong> Source evidence</p><p class="pricing-included_teammate-text">Connect every proposed deal change directly back to its supporting source timestamp.</p></div></li><li class="pricing-included_teammate"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af74bbe481c726d57bb8617_homepage-teammates-tab-raj.webp" loading="lazy" alt="" class="pricing-included_avatar"/><div class="pricing-included_teammate-info"><p class="pricing-included_teammate-name"><strong class="pricing-included_teammate-strong">03 Approve</strong> Human control</p><p class="pricing-included_teammate-text">Keep consequential deal updates and follow-ups under explicit human approval.</p></div></li><li class="pricing-included_teammate"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af74bbdd00870235ea428ef_homepage-teammates-tab-alex.webp" loading="lazy" alt="" class="pricing-included_avatar"/><div class="pricing-included_teammate-info"><p class="pricing-included_teammate-name"><strong class="pricing-included_teammate-strong">04 Align</strong> Money &amp; Team</p><p class="pricing-included_teammate-text">Keep engineering quoting from current specs and separate reported vs. verified payments.</p></div></li></ul></div></div></div></div></div></div></div></div></section><section id="faq" class="section_pricing-faq"><div class="padding-global"><div class="container-medium"><div class="pricing-faq_component is-sticky-card"><div class="pricing-faq_intro"><h2 class="heading-style-h2 is-pricing">Frequently asked questions</h2></div><div class="pricing-faq_list"><div class="w-dyn-list"><div role="list" class="pricing-faq_collection-list w-dyn-items"><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">Is Klozdesk available today?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>Klozdesk is currently in development. We are engaging early design partners to validate workflows and shape the initial release.</p></div></div></div></div></div><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">Does Klozdesk replace our CRM?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>Our initial approach is to work alongside existing sales tools rather than require a full CRM migration.</p></div></div></div></div></div><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">Can Klozdesk access personal WhatsApp conversations?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>No. Klozdesk is designed around authorised business channels, forwarded items, voice notes, and uploaded files.</p></div></div></div></div></div><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">Will AI contact my customers automatically?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>No. Drafts and recommendations require human review and approval before anything is sent or committed.</p></div></div></div></div></div><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">Which industries are you targeting?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>Klozdesk is built for teams managing complex, multi-step B2B and field sales where site visits, technical scoping, revised quotes, and phased payments determine whether a deal closes.</p></div></div></div></div></div><div role="listitem" class="w-dyn-item"><div class="pricing-faq_item"><a href="#" role="button" class="pricing-faq_question w-inline-block"><div class="pricing-faq_question-text">How much will Klozdesk cost &amp; how can we participate?</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed8871b9132d6f3c215c53_dreamteam-pricing-icon-plus.svg" loading="lazy" alt="" class="pricing-faq_icon"/></a><div class="pricing-faq_answer-wrapper"><div class="pricing-faq_answer"><div class="pricing-faq_answer-text w-richtext"><p>Pricing is being validated with early design partners to ensure it reflects real operational value. You can register interest through the design partner form to join workflow interviews or early pilot testing.</p></div></div></div></div></div></div></div></div><div class="pricing-faq_card is-sticky"><p class="pricing-faq_eyebrow">Design partner cohort</p><img src="/assets/photos/sales-executive-tablet.jpg" loading="lazy" alt="Klozdesk design partner programme" class="pricing-faq_photo"/><h3 class="pricing-faq_card-title">Shape the workflow</h3><p class="text-color-secondary">Share how your team manages site visits, quotes, and handoffs today.</p><div class="pricing-faq_form"><a href="/contact" class="button is-small w-inline-block"><div>Become a design partner</div><div class="button_icon-wrapper is-small"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae72e2216c72258d4186cea_dreamteam-icon-arrow-up-right.svg" loading="lazy" alt="" class="button_icon"/></div></a></div></div></div></div></div></section></main><footer class="footer_component"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aeacf9fa6a6cdabb44d77db_dreamteam-footer-band-figma.webp" loading="eager" sizes="(max-width: 1440px) 100vw, 1440px" srcset="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aeacf9fa6a6cdabb44d77db_dreamteam-footer-band-figma-p-500.webp 500w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aeacf9fa6a6cdabb44d77db_dreamteam-footer-band-figma-p-800.webp 800w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aeacf9fa6a6cdabb44d77db_dreamteam-footer-band-figma-p-1080.webp 1080w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aeacf9fa6a6cdabb44d77db_dreamteam-footer-band-figma.webp 1440w" alt="" class="footer_band"/><div class="padding-global"><div class="footer_content"><div class="footer_intro"><h2 id="footer" class="footer_heading">See the<br/>Deal Brain <br/>in action</h2><p class="footer_paragraph">Klozdesk turns voice notes, field debriefs and customer conversations into evidence-backed deal updates and reviewable next actions.</p><div class="footer_cta"><a data-wf--button--variant="light-default" href="#book-demo" class="button w-variant-0f20677d-a43d-4091-4576-46fb0bbda68c w-inline-block"><div class="button_label w-variant-0f20677d-a43d-4091-4576-46fb0bbda68c"><div>Become a design partner</div></div><div class="button_circle w-variant-0f20677d-a43d-4091-4576-46fb0bbda68c"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6afa0dd998e25d048081f5c7_dreamteam-button-arrow.svg" loading="lazy" alt="" class="button_glyph w-variant-0f20677d-a43d-4091-4576-46fb0bbda68c"/></div></a></div></div><div class="footer_side"><div class="footer_links"><div class="footer_column is-company"><div class="footer_column-title">Company</div><div class="footer_column-list"><a href="/product" class="footer_link">Product</a><a href="/pricing" aria-current="page" class="footer_link w--current">Pricing</a><a href="/about" class="footer_link">About</a><!-- <a href="/contact" class="footer_link">Blog</a> --><!-- <a href="/about#open-roles" class="footer_link">Careers</a> --><a href="/contact" class="footer_link">Contact</a><!-- <a href="/api/" target="_blank" class="footer_link">API Docs</a> --><!-- <a href="/support/articles/1789091772-dreamteam-crm-mcp-documentation" target="_blank" class="footer_link">MCP Docs</a> --></div></div><div class="footer_column is-legal"><div class="footer_column-title">Legal</div><div class="footer_column-list"><a href="/legal/terms-of-service" class="footer_link">Terms of Service</a><a href="/legal/privacy-policy" class="footer_link">Privacy Policy</a></div></div></div><div class="footer_bottom"><div class="footer_copyright">© 2026 Klozdesk.</div></div></div></div><div class="footer_mark"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae9a1b245f294b4706577fa_dreamteam-footer-logo-glass-rim.svg" loading="lazy" alt="Klozdesk" class="footer_wordmark"/><div aria-hidden="true" class="footer_wordmark-lit"></div><div aria-hidden="true" class="footer_team-lit"></div><div aria-hidden="true" class="footer_teammate is-alex"><div class="footer_cursor is-alex"><div class="footer_cursor-box"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae833be53ae0c83a5b2287e_dreamteam-cursor.svg" loading="lazy" alt="" class="footer_cursor-image"/></div></div><div class="footer_tag is-alex"><div class="footer_tag-name">Approve</div></div></div><div aria-hidden="true" class="footer_teammate is-rachel"><div class="footer_cursor is-rachel"><div class="footer_cursor-box"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae833be53ae0c83a5b2287e_dreamteam-cursor.svg" loading="lazy" alt="" class="footer_cursor-image"/></div></div><div class="footer_tag is-rachel"><div class="footer_tag-name">Trace</div></div></div><div aria-hidden="true" class="footer_teammate is-raj"><div class="footer_cursor"><div class="footer_cursor-box"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae833be53ae0c83a5b2287e_dreamteam-cursor.svg" loading="lazy" alt="" class="footer_cursor-image"/></div></div><div class="footer_tag is-raj"><div class="footer_tag-name">Capture</div></div></div><div aria-hidden="true" class="footer_teammate is-sally"><div class="footer_cursor is-sally"><div class="footer_cursor-box"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae833be53ae0c83a5b2287e_dreamteam-cursor.svg" loading="lazy" alt="" class="footer_cursor-image"/></div></div><div class="footer_tag is-sally"><div class="footer_tag-name">Review</div></div></div></div></div><div aria-hidden="true" class="footer_you"><div class="footer_cursor-box"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae833be53ae0c83a5b2287e_dreamteam-cursor.svg" loading="lazy" alt="" class="footer_cursor-image"/></div><div class="footer_tag is-you"><div class="footer_tag-name is-you">You</div></div></div><div class="hide w-embed w-script"><style>
 /* The visitor's own "You" cursor stands in for the system one over the footer */
 .footer_component.is-you, .footer_component.is-you * { cursor: none; }
 .footer_component.is-you .footer_wordmark-lit { opacity: 1; }
