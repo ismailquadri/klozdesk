@@ -180,7 +180,7 @@
     const review = q('.tmr-review'), tabs = q('.tmr-tabbar'), title = q('.tmr-rtitle'), ask = q('.tmr-ask');
     const read = document.createElement('p');
     read.className = 'tmr8-read'; read.setAttribute('aria-hidden', 'true');
-    read.innerHTML = '<img src="/external/dreamteam-webflow-assets.rehankhurshid1.workers.dev/home/teammates/assets/raj-alex/raj.jpg" alt="">Lekki Cold Chain updated from <b>30 kW → 40 kW</b> and <b>₦20M → ₦25M</b> (Source: 00:14–00:21). Revised Friday quote is <b>awaiting approval</b>, and customer-reported payments remain separated from <b>finance-verified</b> receipts.';
+    read.innerHTML = '<img src="/external/dreamteam-webflow-assets.rehankhurshid1.workers.dev/home/teammates/assets/raj-alex/raj.jpg" alt="">Active pipeline totals <b>₦78.5M</b> across 4 items: <b>₦43.5M</b> is approved or verified from source evidence, and <b>₦35M</b> (revised ₦25M quote + ₦10M customer-reported deposit) awaits human confirmation.';
     title.after(read);
     const readWords = words([read]);
     const [mix, target, ...stats] = qa('.tmr-card');
@@ -276,7 +276,7 @@
         <div class="tmx-card" data-card>
           <p class="tmx-card-head">Lekki Cold Chain · approval workflow</p>
           <div class="tmx-stages">${stages.map((st, i) => `${i ? '<span class="tmx-arrow">→</span>' : ''}<span class="tmx-stage${st === '04 Approve' ? ' tmx-stage--new' : ''}"${st === '04 Approve' ? ' data-new' : ''}>${st}</span>`).join('')}</div>
-          <div class="tmx-foot"><span class="tmx-ask">Waits for your approval</span><span class="tmx-live">${tick}Live for the whole team</span><span class="tmx-btns tmx-ask"><span class="tmx-btn" data-approve>Approve</span><span class="tmx-btn tmx-btn--ghost">Edit</span></span></div>
+          <div class="tmx-foot"><span class="tmx-ask">Waits for your approval</span><span class="tmx-live">${tick}Approved · Ready to send</span><span class="tmx-btns tmx-ask"><span class="tmx-btn" data-approve>Approve</span><span class="tmx-btn tmx-btn--ghost">Edit</span></span></div>
         </div>
       </div></div>
       <div class="tmx-row" data-m="c1"><div>

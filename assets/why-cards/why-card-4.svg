@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="504" viewBox="0 0 720 504" fill="none">
+  <defs>
+    <linearGradient id="kloz-p" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6E3FF3"/>
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="2" y="2" width="716" height="500" rx="42"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="716" height="500" rx="42" fill="#EAEAEA" stroke="#D5D5D5" stroke-width="4"/>
+  <g clip-path="url(#card-clip)">
+    
+  <g opacity="0.14" stroke="#1C1D1F" stroke-width="1.5" fill="none">
+    <path d="M0 310 C180 285, 340 335, 520 305 C610 290, 670 300, 720 315" />
+    <path d="M0 355 C200 330, 360 380, 540 348 C625 335, 680 345, 720 360" />
+    <path d="M0 400 C210 375, 380 425, 555 392 C635 378, 685 390, 720 405" />
+    <path d="M0 445 C220 420, 390 470, 570 438 C645 425, 690 435, 720 450" />
+  </g>
+
+    
+  <text x="52" y="330" fill="#1C1D1F" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="600" letter-spacing="-0.03em">₦10M</text>
+  <text x="234" y="328" fill="#494C52" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="31" font-weight="400" letter-spacing="-0.01em">deposit notice reported</text>
+  <rect x="52" y="368" width="616" height="24" rx="12" fill="#D8D8D8"/>
+  <rect x="52" y="368" width="248" height="24" rx="12" fill="url(#kloz-p)"/>
+  <text x="52" y="446" fill="#1C1D1F" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="31" font-weight="500">Customer-reported</text>
+  <text x="668" y="446" text-anchor="end" fill="#494C52" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="31" font-weight="400">Awaiting finance check</text>
+
+  </g>
+</svg>

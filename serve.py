@@ -1,3 +1,4 @@
+import json
 import http.server
 import socketserver
 import os
@@ -71,6 +72,35 @@ class CloneHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
         else:
             super().do_HEAD()
+
+
+    def do_POST(self):
+        if self.path.startswith("/api/design-partner"):
+            length = int(self.headers.get("Content-Length", 0))
+            raw = self.rfile.read(length).decode("utf-8") if length else "{}"
+            try:
+                data = json.loads(raw)
+            except Exception:
+                data = {}
+            req_fields = ["fullName", "workEmail", "company", "role", "industry", "teamSize"]
+            if not all(str(data.get(k, "")).strip() for k in req_fields) or not data.get("consent"):
+                self.send_response(400)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": False, "error": "Missing required fields"}).encode("utf-8"))
+                return
+            import time, pathlib
+            rec = dict(data, id=f"kdp_{int(time.time()*1000)}", receivedAt=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+            out_file = pathlib.Path(ROOT) / "design_partner_submissions.jsonl"
+            with open(out_file, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec) + "\n")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps({"ok": True, "id": rec["id"], "receivedAt": rec["receivedAt"]}).encode("utf-8"))
+            return
+        self.send_response(404)
+        self.end_headers()
 
     def do_GET(self):
         resolved = resolve_file(self.path)

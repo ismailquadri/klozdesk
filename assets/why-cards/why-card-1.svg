@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="504" viewBox="0 0 720 504" fill="none">
+  <defs>
+    <linearGradient id="kloz-p" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6E3FF3"/>
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="2" y="2" width="716" height="500" rx="42"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="716" height="500" rx="42" fill="#EAEAEA" stroke="#D5D5D5" stroke-width="4"/>
+  <g clip-path="url(#card-clip)">
+    
+  <g opacity="0.16" stroke="#1C1D1F" stroke-width="1.5" fill="none">
+    <circle cx="680" cy="40" r="140" />
+    <circle cx="680" cy="40" r="210" />
+    <circle cx="680" cy="40" r="280" />
+    <circle cx="680" cy="40" r="350" />
+    <circle cx="680" cy="40" r="420" />
+    <circle cx="680" cy="40" r="490" />
+  </g>
+
+    
+  <g transform="translate(64, 316)">
+    <circle cx="56" cy="56" r="52" stroke="url(#kloz-p)" stroke-width="10" stroke-dasharray="62 18" stroke-linecap="round"/>
+    <circle cx="56" cy="56" r="38" fill="#1C1D1F"/>
+    <path d="M41 57.5L51.5 68L72 45.5" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="148" y="46" fill="#1C1D1F" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="36" font-weight="600" letter-spacing="-0.02em">Lekki Cold Chain</text>
+    <text x="148" y="96" fill="#52555A" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="33" font-weight="400" letter-spacing="-0.01em">Site survey · 00:48 captured</text>
+  </g>
+
+  </g>
+</svg>

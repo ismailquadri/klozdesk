@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="504" viewBox="0 0 720 504" fill="none">
+  <defs>
+    <linearGradient id="kloz-p" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6E3FF3"/>
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="2" y="2" width="716" height="500" rx="42"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="716" height="500" rx="42" fill="#EAEAEA" stroke="#D5D5D5" stroke-width="4"/>
+  <g clip-path="url(#card-clip)">
+    
+  <g opacity="0.14" stroke="#1C1D1F" stroke-width="1.5" fill="none">
+    <path d="M0 310 C180 285, 340 335, 520 305 C610 290, 670 300, 720 315" />
+    <path d="M0 355 C200 330, 360 380, 540 348 C625 335, 680 345, 720 360" />
+    <path d="M0 400 C210 375, 380 425, 555 392 C635 378, 685 390, 720 405" />
+    <path d="M0 445 C220 420, 390 470, 570 438 C645 425, 690 435, 720 450" />
+  </g>
+
+    
+  <text x="62" y="256" fill="#494C52" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="38" font-weight="500" letter-spacing="-0.02em">Capture, trace, approve, align</text>
+  <g transform="translate(62, 344)">
+    <g transform="translate(0, 0)">
+      <circle cx="46" cy="46" r="46" fill="#FFFFFF"/>
+      <circle cx="46" cy="46" r="39" fill="#1C1D1F"/>
+      <text x="46" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="700">01</text>
+    </g>
+    <g transform="translate(72, 0)">
+      <circle cx="46" cy="46" r="46" fill="#FFFFFF"/>
+      <circle cx="46" cy="46" r="39" fill="#4B22C4"/>
+      <text x="46" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="700">02</text>
+    </g>
+    <g transform="translate(144, 0)">
+      <circle cx="46" cy="46" r="46" fill="#FFFFFF"/>
+      <circle cx="46" cy="46" r="39" fill="url(#kloz-p)"/>
+      <text x="46" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="700">03</text>
+    </g>
+    <g transform="translate(216, 0)">
+      <circle cx="46" cy="46" r="46" fill="#FFFFFF"/>
+      <circle cx="46" cy="46" r="39" fill="#2E1065"/>
+      <text x="46" y="55" text-anchor="middle" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="26" font-weight="700">04</text>
+    </g>
+  </g>
+
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="504" viewBox="0 0 720 504" fill="none">
+  <defs>
+    <linearGradient id="kloz-p" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6E3FF3"/>
+    </linearGradient>
+    <clipPath id="card-clip">
+      <rect x="2" y="2" width="716" height="500" rx="42"/>
+    </clipPath>
+  </defs>
+  <rect x="2" y="2" width="716" height="500" rx="42" fill="#EAEAEA" stroke="#D5D5D5" stroke-width="4"/>
+  <g clip-path="url(#card-clip)">
+    
+  <g opacity="0.14" stroke="#1C1D1F" stroke-width="1.5" fill="none">
+    <path d="M0 310 C180 285, 340 335, 520 305 C610 290, 670 300, 720 315" />
+    <path d="M0 355 C200 330, 360 380, 540 348 C625 335, 680 345, 720 360" />
+    <path d="M0 400 C210 375, 380 425, 555 392 C635 378, 685 390, 720 405" />
+    <path d="M0 445 C220 420, 390 470, 570 438 C645 425, 690 435, 720 450" />
+  </g>
+
+    
+  <g transform="translate(270, 214)">
+    <rect x="0" y="0" width="398" height="78" rx="39" fill="#DCDCDC"/>
+    <text x="34" y="49" fill="#3B3D42" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="500" letter-spacing="-0.01em">Why did capacity change?</text>
+  </g>
+  <text x="48" y="344" fill="#494C52" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="27" font-weight="500">Deal Brain · Source: 00:14–00:21</text>
+  <g transform="translate(46, 368)">
+    <rect x="0" y="0" width="546" height="84" rx="42" fill="#DCDCDC"/>
+    <text x="36" y="53" fill="#2C2E33" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="33" font-weight="500" letter-spacing="-0.015em">Load increased 30 kW → 40 kW</text>
+  </g>
+
+  </g>
+</svg>
