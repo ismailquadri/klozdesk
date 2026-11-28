@@ -707,22 +707,18 @@ body :is(input, button, select, textarea) {
         e.preventDefault();
         openDesignPartnerModal('');
       }
-      // Interactive FAQ accordion handler
+      // Native Webflow FAQ accordion handler (runs on pages without Webflow's pricing FAQ script)
       var faqBtn = e.target && e.target.closest && e.target.closest('.pricing-faq_question');
-      if (faqBtn) {
+      if (faqBtn && !document.querySelector('.section_pricing-hero')) {
         e.preventDefault();
         var item = faqBtn.closest('.pricing-faq_item');
         if (item) {
-          var isOpen = item.classList.toggle('is-open');
+          var isOpen = item.classList.toggle('is-item-open');
           var ans = item.querySelector('.pricing-faq_answer-wrapper');
           var icon = item.querySelector('.pricing-faq_icon');
-          if (ans) {
-            ans.style.height = isOpen ? ans.scrollHeight + 'px' : '0px';
-            ans.style.opacity = isOpen ? '1' : '0';
-          }
-          if (icon) {
-            icon.style.transform = isOpen ? 'rotate(45deg)' : 'none';
-          }
+          faqBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          if (ans) ans.classList.toggle('is-answer-open', isOpen);
+          if (icon) icon.classList.toggle('is-icon-open', isOpen);
         }
       }
     });
