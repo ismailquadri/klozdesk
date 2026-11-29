@@ -76,6 +76,42 @@ module.exports = async function handler(req, res) {
       }
     }
 
+    const { RESEND_API_KEY, DESIGN_PARTNER_INBOX, DESIGN_PARTNER_FROM } = process.env;
+    if (RESEND_API_KEY || DESIGN_PARTNER_INBOX || DESIGN_PARTNER_FROM) {
+      if (!RESEND_API_KEY || !DESIGN_PARTNER_INBOX || !DESIGN_PARTNER_FROM) {
+        console.error('Design partner email configuration is incomplete.');
+        return res.status(503).json({ ok: false, error: 'Unable to deliver your enquiry right now.' });
+      }
+
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: 'Bearer ' + RESEND_API_KEY,
+          'Content-Type': 'application/json'
+        },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          from: DESIGN_PARTNER_FROM,
+          to: [DESIGN_PARTNER_INBOX],
+          subject: 'Klozdesk workflow review enquiry · ' + submissionId,
+          text: [
+            'Name: ' + fullName,
+            'Email: ' + workEmail,
+            'Company: ' + company,
+            'Received: ' + record.receivedAt,
+            ...Object.entries({ role, industry, teamSize, workflow })
+              .filter(([, value]) => value)
+              .map(([label, value]) => label + ': ' + value)
+          ].join('\n')
+        })
+      });
+
+      if (!response.ok) {
+        console.error('Design partner email rejected with status', response.status);
+        return res.status(502).json({ ok: false, error: 'Unable to deliver your enquiry right now.' });
+      }
+    }
+
     return res.status(200).json({
       ok: true,
       id: submissionId,
