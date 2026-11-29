@@ -127,10 +127,10 @@
           <p>Engineering should check the roof truss weight before we send. <span class="tmz-sig">We promised a revised 40 kW quotation by Friday</span>, and <span class="tmz-sig">nothing should be sent until the rep approves the draft</span>.</p>
           <p>Source: Site visit debrief · 00:14–00:21</p>
         </div></div>`);
-    const deal = mk(`<div class="tmz-mate"><img src="/external/dreamteam-webflow-assets.rehankhurshid1.workers.dev/home/teammates/assets/hero/sally.png" alt=""><div><b>Deal Brain</b><span>01 Capture · Field Debrief</span><p>Extracted from 00:48 site visit debrief with source links.</p></div></div>
+    const deal = mk(`<div class="tmz-mate"><img src="/external/dreamteam-webflow-assets.rehankhurshid1.workers.dev/home/teammates/assets/hero/sally.png" alt=""><div><b>Today · Ready for Review</b><span>Illustrative pilot workflow</span><p>Prepared from 00:48 site visit debrief with source links.</p></div></div>
       <div class="tmz-panel"><div class="tmz-lead"><img src="/external/dreamteam-webflow-assets.rehankhurshid1.workers.dev/home/teammates/assets/hero/athleap.png" alt=""><p>Lekki Cold Chain<span>40 kW Commercial Rooftop Solar Installation</span></p></div>
         <div class="tmz-chips"><span class="tmz-chip">30 kW → 40 kW</span><span class="tmz-chip">₦20M → ₦25M</span><span class="tmz-chip">Source: 00:14–00:21</span><span class="tmz-chip">Due Friday</span></div>
-        <div class="tmz-fields"><p><span>Budget</span>₦20M → ₦25,000,000</p><p><span>Capacity</span>30 kW → 40 kW</p><p><span>Next step</span>Revised quote Friday</p><p class="tmz-wide"><span>Oversight</span>Queued for human review · Nothing sent automatically</p></div></div>
+        <div class="tmz-fields"><p><span>Changed</span>30→40 kW · ₦20M→₦25M</p><p><span>Blocker</span>Roof load · Chinedu (Eng.)</p><p><span>Owner</span>Tunde (Sales)</p><p class="tmz-wide"><span>Draft ready</span>Revised Friday quote follow-up awaiting your approval</p></div></div>
       <div class="tmz-btns"><span class="tmz-btn" data-confirm>Queue for Human Review</span><span class="tmz-btn tmz-btn--ghost">Skip</span></div>
       <div class="tmz-toast" role="status"><i><img src="/external/dreamteam-webflow-assets.rehankhurshid1.workers.dev/home/teammates/assets/hero/toast-check.svg" alt=""></i>Lekki Cold Chain updates queued with source links</div>`);
     const scan = mail.querySelector('.tmz-scan'), sigs = [...mail.querySelectorAll('.tmz-sig')], msg = mail.querySelector('.tmz-msg');

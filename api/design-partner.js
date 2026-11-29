@@ -33,10 +33,10 @@ module.exports = async function handler(req, res) {
     const workflow = String(body.workflow || '').trim();
     const consent = Boolean(body.consent);
 
-    if (!fullName || !workEmail || !company || !role || !industry || !teamSize || !consent) {
+    if (!fullName || !workEmail || !company || !consent) {
       return res.status(400).json({
         ok: false,
-        error: 'Please complete all required fields, including team size and privacy acknowledgement.'
+        error: 'Please enter your name, work email, company name, and acknowledge the privacy notice.'
       });
     }
 

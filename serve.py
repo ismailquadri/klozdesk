@@ -82,7 +82,7 @@ class CloneHandler(http.server.SimpleHTTPRequestHandler):
                 data = json.loads(raw)
             except Exception:
                 data = {}
-            req_fields = ["fullName", "workEmail", "company", "role", "industry", "teamSize"]
+            req_fields = ["fullName", "workEmail", "company"]
             if not all(str(data.get(k, "")).strip() for k in req_fields) or not data.get("consent"):
                 self.send_response(400)
                 self.send_header("Content-Type", "application/json")
