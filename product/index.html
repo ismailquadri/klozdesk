@@ -468,6 +468,11 @@ body :is(input, button, select, textarea) {
   max-height: calc(100dvh - 2rem);
   overflow-y: auto !important;
   width: 34rem;
+  transition: width 0.25s ease;
+}
+.demo-popup_component.is-booking-step {
+  width: min(58rem, 96vw);
+  max-width: 96vw;
 }
 .demo-popup_content {
   min-height: 0 !important;
@@ -743,6 +748,44 @@ body :is(input, button, select, textarea) {
 .kdp-done-reset:hover {
   background: rgba(28, 29, 31, 0.04);
 }
+.kdp-cal-wrap {
+  width: 100%;
+  margin: 0.75rem 0 0.85rem;
+  border: 1px solid rgba(28, 29, 31, 0.12);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: #ffffff;
+}
+.kdp-cal-frame {
+  display: block;
+  width: 100%;
+  height: 540px;
+  border: 0;
+  background: #ffffff;
+}
+@media (max-width: 640px) {
+  .kdp-cal-frame {
+    height: 620px;
+  }
+}
+.kdp-done-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.kdp-cal-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #4B22C4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.kdp-cal-link:hover {
+  color: #1c1d1f;
+}
 .kloz-preview-pill {
   display: inline-flex;
   align-items: center;
@@ -850,6 +893,10 @@ body :is(input, button, select, textarea) {
         resetBtn.addEventListener('click', function() {
           doneBox.classList.remove('is-visible');
           form.style.display = '';
+          var frame = doneBox.querySelector('.kdp-cal-frame');
+          if (frame) frame.removeAttribute('src');
+          var dlg = form.closest('dialog');
+          if (dlg) dlg.classList.remove('is-booking-step');
         });
       }
     });
@@ -917,16 +964,49 @@ body :is(input, button, select, textarea) {
           var wrap = f.parentElement;
           var done = wrap && wrap.querySelector('.kdp-done');
           if (done) {
+            var firstName = (data.fullName.trim().split(/\s+/)[0]) || 'there';
+            var calBase = 'https://cal.com/quadri-ismail-5hjzbh/klozdesk-workflow-review';
+            var params = new URLSearchParams();
+            params.set('name', data.fullName);
+            params.set('email', data.workEmail);
+            var noteParts = [
+              data.company ? 'Company: ' + data.company : '',
+              data.role ? 'Role: ' + data.role : '',
+              data.industry ? 'Industry: ' + data.industry : '',
+              data.teamSize ? 'Team size: ' + data.teamSize : '',
+              data.workflow ? 'Current workflow: ' + data.workflow : ''
+            ].filter(Boolean);
+            if (noteParts.length) params.set('notes', noteParts.join(' | '));
+            var directUrl = (result.body && result.body.bookingUrl) || (calBase + '?' + params.toString());
+            var embedParams = new URLSearchParams(params.toString());
+            embedParams.set('embed', 'true');
+            embedParams.set('layout', 'month_view');
+            embedParams.set('theme', 'light');
+            var embedUrl = calBase + '?' + embedParams.toString();
+
             var titleEl = done.querySelector('.kdp-done-title');
             var textEl = done.querySelector('.kdp-done-text');
+            var frameEl = done.querySelector('.kdp-cal-frame');
+            var linkEl = done.querySelector('.kdp-cal-link');
             if (titleEl) {
-              titleEl.textContent = 'Thanks, ' + (data.fullName.split(' ')[0] || 'there') + '. Your 20-minute workflow review for ' + (data.company || 'your team') + ' is requested.';
+              titleEl.textContent = 'Thanks, ' + firstName + '. Pick a time for your 20-minute workflow review.';
             }
             if (textEl) {
-              var details = [data.role, data.industry, data.teamSize].filter(Boolean).join(' · '); textEl.textContent = 'Reference ' + (result.body.id || '') + (details ? ' · ' + details + ' · ' : ' · ') + 'We have saved your request and will email ' + data.workEmail + ' within one business day to schedule your 20-minute workflow review.';
+              textEl.textContent = 'Choose a slot below for ' + (data.company || 'your team') + '. Both you (' + data.workEmail + ') and our team will automatically receive the calendar invite and Google Meet link.';
+            }
+            if (frameEl) {
+              frameEl.setAttribute('src', embedUrl);
+            }
+            if (linkEl) {
+              linkEl.setAttribute('href', directUrl);
             }
             f.style.display = 'none';
             done.classList.add('is-visible');
+            var dlg = f.closest('dialog');
+            if (dlg) {
+              dlg.classList.add('is-booking-step');
+              dlg.scrollTop = 0;
+            }
           }
         })
         .catch(function() {
@@ -991,10 +1071,16 @@ body :is(input, button, select, textarea) {
     </div>
   </form>
   <div class="kdp-done" role="status" aria-live="polite">
-    <div class="kdp-done-badge">✓ Workflow Review Requested</div>
-    <h3 class="kdp-done-title">Thanks. Your 20-minute workflow review is requested.</h3>
-    <p class="kdp-done-text">We have saved your request and will email you within one business day to confirm a time.</p>
-    <button type="button" class="kdp-done-reset">Edit response</button>
+    <div class="kdp-done-badge">✓ Step 2 of 2 · Pick a 20-minute slot</div>
+    <h3 class="kdp-done-title">Thanks. Pick a time for your 20-minute workflow review.</h3>
+    <p class="kdp-done-text">Choose a slot below — both you and our team will automatically receive a calendar invite and Google Meet link.</p>
+    <div class="kdp-cal-wrap">
+      <iframe class="kdp-cal-frame" title="Schedule your 20-minute Klozdesk workflow review" loading="lazy" allow="payment"></iframe>
+    </div>
+    <div class="kdp-done-footer">
+      <a class="kdp-cal-link" href="https://cal.com/quadri-ismail-5hjzbh/klozdesk-workflow-review" target="_blank" rel="noopener noreferrer">Open calendar in a new tab ↗</a>
+      <button type="button" class="kdp-done-reset">Edit details</button>
+    </div>
   </div>
 </div></div></div><button aria-label="Close" type="button" commandfor="w-modal-66796deb-193d-29d1-3934-859eafd64489__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" command="close" class="demo-popup_close w-inline-block w-modal-trigger"><div class="w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z" fill="currentColor"/></svg></div></button></dialog><div id="main-content" class="nav_skip-target"></div></header><main class="main-wrapper"><section class="section_product-hero"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aef16acbe50d8702391d44f_dreamteam-product-hero-ribbon.webp" loading="lazy" sizes="100vw" srcset="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aef16acbe50d8702391d44f_dreamteam-product-hero-ribbon-p-500.webp 500w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aef16acbe50d8702391d44f_dreamteam-product-hero-ribbon-p-800.webp 800w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aef16acbe50d8702391d44f_dreamteam-product-hero-ribbon-p-1080.webp 1080w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aef16acbe50d8702391d44f_dreamteam-product-hero-ribbon-p-1600.webp 1600w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aef16acbe50d8702391d44f_dreamteam-product-hero-ribbon-p-2000.webp 2000w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aef16acbe50d8702391d44f_dreamteam-product-hero-ribbon.webp 2400w" alt="" class="product-hero_background"/><div class="padding-global"><div class="container-large"><div class="product-hero_component"><div class="product-hero_copy"><h1 class="product-hero_heading">Built AI-native.<br/>Not AI bolted on.</h1><p class="product-hero_lede">Turn authorised voice notes, field debriefs and customer conversations into source-linked deal updates and reviewable next actions. <br/></p><div class="product-hero_buttons"><a data-wf--button--variant="dark-hero" href="#book-demo" class="button w-variant-dd5912af-cdb2-68b4-0252-2510db45292f w-inline-block"><div class="button_label w-variant-dd5912af-cdb2-68b4-0252-2510db45292f"><div>Book a 20-minute workflow review</div></div><div class="button_circle w-variant-dd5912af-cdb2-68b4-0252-2510db45292f"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6afa0dd998e25d048081f5c7_dreamteam-button-arrow.svg" loading="lazy" alt="" class="button_glyph"/></div></a><a href="#walkthrough" class="button secondary-hero hide-tablet w-inline-block"><div class="button_label secondary-hero-2"><div>See how it works</div></div></a></div></div><div class="product-hero_stage"><div data-depth=".5" class="product-hero_layer is-ask"><div data-bob="9" class="product-hero_bob"><div class="product-hero_ask"><div class="product-hero_ask-head"><div class="product-hero_spark"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae72e8d1eb10e93d853a5de_dreamteam-icon-sparkles-light.svg" loading="lazy" alt="" class="product-hero_spark-icon"/></div><div>Ask Klozdesk</div><a aria-label="Replay the Ask Deal Brain demo" role="button" href="#" class="product-hero_replay w-inline-block"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aef16ae504bed9a6689e760_dreamteam-product-icon-replay-grey.svg" loading="lazy" alt="" class="product-hero_replay-icon"/></a></div><div aria-hidden="true" class="product-hero_convo"><div class="product-hero_convo-inner"><p class="product-hero_greeting">Let’s tackle your day, Damilola.</p></div></div><div aria-hidden="true" class="product-hero_dock"><p class="product-hero_try">Try asking</p><div class="product-hero_chips"><div class="product-hero_chip"><div class="product-hero_chip-number">1</div><div>What changed since I last checked?</div></div><div class="product-hero_chip"><div class="product-hero_chip-number">2</div><div>What’s most urgent right now?</div></div><div class="product-hero_chip"><div class="product-hero_chip-number">3</div><div>Who haven’t I followed up with?</div></div></div><div class="product-hero_askbar"><div class="product-hero_field">Ask Klozdesk</div><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aef16aed182b7b79823ecbc_dreamteam-product-icon-mic.svg" loading="lazy" alt="" class="product-hero_mic"/><div class="product-hero_send"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae72e229f3f573f32680411_dreamteam-icon-arrow-right.svg" loading="lazy" alt="" class="product-hero_send-icon"/></div></div></div></div></div></div><div aria-hidden="true" data-depth=".6" class="product-hero_layer is-meet"><div data-bob="10" class="product-hero_bob"><div class="product-hero_meet"><div class="product-hero_meet-top"><div class="ui_type is-meet"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae72e8f16c72258d418aec4_dreamteam-icon-task-calendar.svg" loading="lazy" alt="" class="ui_type-icon"/></div><div class="ui_tag is-meet">Today 2:00 PM</div></div><p class="product-hero_meet-title">Review Lekki Cold Chain 40 kW Solar Debrief</p><div class="product-hero_faces"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae72e21437608c1693ec759_dreamteam-avatar-jo.webp" loading="lazy" alt="" class="product-hero_face"/><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed98c35aa41c4168845708_dreamteam-avatar-gabe-lowell.webp" loading="lazy" alt="" class="product-hero_face"/><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aed98c4fcdbd99810670310_dreamteam-avatar-nellie-barlow.webp" loading="lazy" alt="" class="product-hero_face"/><div class="product-hero_faces-text">₦145M · Negotiation</div></div><p class="product-hero_meet-key">Before you go in</p><p class="product-hero_meet-value">Site visit debrief (0:48): Load increased 30 kW → 40 kW. Revised quotation promised by Friday.</p></div></div></div><div aria-hidden="true" data-depth=".9" class="product-hero_layer is-photo"><div data-bob="7.5" class="product-hero_bob"><div class="product-hero_photo"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae77bc201416abb2e3852ef_dreamteam-agent-sally.webp" loading="lazy" alt="" class="product-hero_photo-image"/><div class="product-hero_photo-tag"><div class="product-hero_photo-name">Lekki Cold Chain · 40 kW</div><div class="product-hero_photo-dot"></div><div class="product-hero_photo-role">Sales</div></div></div></div></div><div aria-hidden="true" data-depth="1.4" class="product-hero_layer is-note"><div data-bob="6.5" class="product-hero_bob"><div class="product-hero_note"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae77bc22f44f67ca20332b9_dreamteam-agent-rachel.webp" loading="lazy" alt="" class="product-hero_float-avatar"/><p class="product-hero_note-text"><span class="product-hero_note-name">Deal Brain</span>I researched 5 leads for you. 3 high-impact, worth a look.</p></div></div></div><div aria-hidden="true" data-depth="1.6" class="product-hero_layer is-toast"><div data-bob="7" class="product-hero_bob"><div class="product-hero_toast"><div class="product-hero_tick"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6aef16aebabfc9b7ee6f4b92_dreamteam-product-icon-tick-white.svg" loading="lazy" alt="" class="product-hero_tick-icon"/></div><div>Follow-up sent to Chief Bakare</div></div></div></div><div aria-hidden="true" data-depth="1.3" class="product-hero_layer is-stat"><div data-bob="8.5" class="product-hero_bob"><div class="product-hero_stat"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6ae77bc26ad938bc2b6b7f04_dreamteam-agent-raj.webp" loading="lazy" alt="" class="product-hero_float-avatar"/><div><p class="product-hero_stat-figure">₦430M</p><p class="product-hero_stat-label">committed across 3 deals</p></div></div></div></div></div></div></div></div><div class="hide w-embed w-script"><style>
 .product-hero_heading{text-wrap:balance}

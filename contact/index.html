@@ -384,6 +384,11 @@ body :is(input, button, select, textarea) {
   max-height: calc(100dvh - 2rem);
   overflow-y: auto !important;
   width: 34rem;
+  transition: width 0.25s ease;
+}
+.demo-popup_component.is-booking-step {
+  width: min(58rem, 96vw);
+  max-width: 96vw;
 }
 .demo-popup_content {
   min-height: 0 !important;
@@ -659,6 +664,44 @@ body :is(input, button, select, textarea) {
 .kdp-done-reset:hover {
   background: rgba(28, 29, 31, 0.04);
 }
+.kdp-cal-wrap {
+  width: 100%;
+  margin: 0.75rem 0 0.85rem;
+  border: 1px solid rgba(28, 29, 31, 0.12);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: #ffffff;
+}
+.kdp-cal-frame {
+  display: block;
+  width: 100%;
+  height: 540px;
+  border: 0;
+  background: #ffffff;
+}
+@media (max-width: 640px) {
+  .kdp-cal-frame {
+    height: 620px;
+  }
+}
+.kdp-done-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.kdp-cal-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #4B22C4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.kdp-cal-link:hover {
+  color: #1c1d1f;
+}
 .kloz-preview-pill {
   display: inline-flex;
   align-items: center;
@@ -766,6 +809,10 @@ body :is(input, button, select, textarea) {
         resetBtn.addEventListener('click', function() {
           doneBox.classList.remove('is-visible');
           form.style.display = '';
+          var frame = doneBox.querySelector('.kdp-cal-frame');
+          if (frame) frame.removeAttribute('src');
+          var dlg = form.closest('dialog');
+          if (dlg) dlg.classList.remove('is-booking-step');
         });
       }
     });
@@ -833,16 +880,49 @@ body :is(input, button, select, textarea) {
           var wrap = f.parentElement;
           var done = wrap && wrap.querySelector('.kdp-done');
           if (done) {
+            var firstName = (data.fullName.trim().split(/\s+/)[0]) || 'there';
+            var calBase = 'https://cal.com/quadri-ismail-5hjzbh/klozdesk-workflow-review';
+            var params = new URLSearchParams();
+            params.set('name', data.fullName);
+            params.set('email', data.workEmail);
+            var noteParts = [
+              data.company ? 'Company: ' + data.company : '',
+              data.role ? 'Role: ' + data.role : '',
+              data.industry ? 'Industry: ' + data.industry : '',
+              data.teamSize ? 'Team size: ' + data.teamSize : '',
+              data.workflow ? 'Current workflow: ' + data.workflow : ''
+            ].filter(Boolean);
+            if (noteParts.length) params.set('notes', noteParts.join(' | '));
+            var directUrl = (result.body && result.body.bookingUrl) || (calBase + '?' + params.toString());
+            var embedParams = new URLSearchParams(params.toString());
+            embedParams.set('embed', 'true');
+            embedParams.set('layout', 'month_view');
+            embedParams.set('theme', 'light');
+            var embedUrl = calBase + '?' + embedParams.toString();
+
             var titleEl = done.querySelector('.kdp-done-title');
             var textEl = done.querySelector('.kdp-done-text');
+            var frameEl = done.querySelector('.kdp-cal-frame');
+            var linkEl = done.querySelector('.kdp-cal-link');
             if (titleEl) {
-              titleEl.textContent = 'Thanks, ' + (data.fullName.split(' ')[0] || 'there') + '. Your 20-minute workflow review for ' + (data.company || 'your team') + ' is requested.';
+              titleEl.textContent = 'Thanks, ' + firstName + '. Pick a time for your 20-minute workflow review.';
             }
             if (textEl) {
-              var details = [data.role, data.industry, data.teamSize].filter(Boolean).join(' · '); textEl.textContent = 'Reference ' + (result.body.id || '') + (details ? ' · ' + details + ' · ' : ' · ') + 'We have saved your request and will email ' + data.workEmail + ' within one business day to schedule your 20-minute workflow review.';
+              textEl.textContent = 'Choose a slot below for ' + (data.company || 'your team') + '. Both you (' + data.workEmail + ') and our team will automatically receive the calendar invite and Google Meet link.';
+            }
+            if (frameEl) {
+              frameEl.setAttribute('src', embedUrl);
+            }
+            if (linkEl) {
+              linkEl.setAttribute('href', directUrl);
             }
             f.style.display = 'none';
             done.classList.add('is-visible');
+            var dlg = f.closest('dialog');
+            if (dlg) {
+              dlg.classList.add('is-booking-step');
+              dlg.scrollTop = 0;
+            }
           }
         })
         .catch(function() {
@@ -907,10 +987,16 @@ body :is(input, button, select, textarea) {
     </div>
   </form>
   <div class="kdp-done" role="status" aria-live="polite">
-    <div class="kdp-done-badge">✓ Workflow Review Requested</div>
-    <h3 class="kdp-done-title">Thanks. Your 20-minute workflow review is requested.</h3>
-    <p class="kdp-done-text">We have saved your request and will email you within one business day to confirm a time.</p>
-    <button type="button" class="kdp-done-reset">Edit response</button>
+    <div class="kdp-done-badge">✓ Step 2 of 2 · Pick a 20-minute slot</div>
+    <h3 class="kdp-done-title">Thanks. Pick a time for your 20-minute workflow review.</h3>
+    <p class="kdp-done-text">Choose a slot below — both you and our team will automatically receive a calendar invite and Google Meet link.</p>
+    <div class="kdp-cal-wrap">
+      <iframe class="kdp-cal-frame" title="Schedule your 20-minute Klozdesk workflow review" loading="lazy" allow="payment"></iframe>
+    </div>
+    <div class="kdp-done-footer">
+      <a class="kdp-cal-link" href="https://cal.com/quadri-ismail-5hjzbh/klozdesk-workflow-review" target="_blank" rel="noopener noreferrer">Open calendar in a new tab ↗</a>
+      <button type="button" class="kdp-done-reset">Edit details</button>
+    </div>
   </div>
 </div></div></div><button aria-label="Close" type="button" commandfor="w-modal-c36023c6-f253-6874-025b-0d35b282544b__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" command="close" class="demo-popup_close w-inline-block w-modal-trigger"><div class="w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z" fill="currentColor"/></svg></div></button></dialog><div id="main-content" class="nav_skip-target"></div></header><main class="main-wrapper"><section class="section_contact-hero"><div class="padding-global padding-section-large"><div class="container-large"><div class="contact-hero_component"><div class="contact-hero_content"><h1>Become a design partner.</h1><p class="text-size-medium text-color-secondary">Klozdesk is currently in development. We are partnering with a small group of consultative B2B and field sales teams to validate and shape the workflow.</p></div><div class="contact-hero_image-wrapper"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af88941bc8936ca6775421d_dreamteam-contact-hero-lines.webp" loading="eager" sizes="100vw" srcset="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af88941bc8936ca6775421d_dreamteam-contact-hero-lines-p-500.webp 500w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af88941bc8936ca6775421d_dreamteam-contact-hero-lines-p-800.webp 800w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af88941bc8936ca6775421d_dreamteam-contact-hero-lines-p-1080.webp 1080w, /external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af88941bc8936ca6775421d_dreamteam-contact-hero-lines.webp 1536w" alt="" class="contact-hero_image"/></div></div></div></div><div class="w-embed w-script"><style>
 /* Contact header line wave (brand slat-ribbon engine, lines mode). Readable source: contact/webflow/contact-lines.css + .js in the ActiveSet project folder */
@@ -1150,10 +1236,16 @@ body :is(input, button, select, textarea) {
     </div>
   </form>
   <div class="kdp-done" role="status" aria-live="polite">
-    <div class="kdp-done-badge">✓ Design Partner Programme</div>
-    <h3 class="kdp-done-title">Thanks. Your design partner application is recorded.</h3>
-    <p class="kdp-done-text">We have received your details and will reach out shortly to schedule a 20-minute workflow walkthrough.</p>
-    <button type="button" class="kdp-done-reset">Edit response</button>
+    <div class="kdp-done-badge">✓ Step 2 of 2 · Pick a 20-minute slot</div>
+    <h3 class="kdp-done-title">Thanks. Pick a time for your 20-minute workflow review.</h3>
+    <p class="kdp-done-text">Choose a slot below — both you and our team will automatically receive a calendar invite and Google Meet link.</p>
+    <div class="kdp-cal-wrap">
+      <iframe class="kdp-cal-frame" title="Schedule your 20-minute Klozdesk workflow review" loading="lazy" allow="payment"></iframe>
+    </div>
+    <div class="kdp-done-footer">
+      <a class="kdp-cal-link" href="https://cal.com/quadri-ismail-5hjzbh/klozdesk-workflow-review" target="_blank" rel="noopener noreferrer">Open calendar in a new tab ↗</a>
+      <button type="button" class="kdp-done-reset">Edit details</button>
+    </div>
   </div>
 </div></div></div><div class="contact-options_row"><div class="contact-options_heading"><h2 class="heading-style-h3">Direct enquiries</h2></div><div class="contact-options_text"><p class="text-color-secondary">Have a question about the product walkthrough, data privacy, or early pilot eligibility? Write to us directly and our product team will reply.</p></div><div class="contact-options_action"><div class="contact-options_links"><a rel="noopener" href="/product" class="contact-options_link w-inline-block"><div class="contact-options_icon"><img src="/external/cdn.prod.website-files.com/6ae71fd0be66c6cfefaf4a84/6af9f4acbd094984ca4f2662_dreamteam-icon-help-center-black.svg" loading="lazy" alt="" class="contact-options_icon-image"/></div><div class="contact-options_link-text"><div class="text-weight-semibold">Product walkthrough</div><div class="contact-options_link-url">useklozdesk.com/product</div></div><div class="icon-embed-xsmall w-embed"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div></a><div class="contact-options_link-wrapper"><div class="w-embed w-script"><style>
 .contact-options_link-wrapper .contact-options_link{padding-right:2.75rem}

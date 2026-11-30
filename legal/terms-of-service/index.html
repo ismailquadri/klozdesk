@@ -376,6 +376,11 @@ body :is(input, button, select, textarea) {
   max-height: calc(100dvh - 2rem);
   overflow-y: auto !important;
   width: 34rem;
+  transition: width 0.25s ease;
+}
+.demo-popup_component.is-booking-step {
+  width: min(58rem, 96vw);
+  max-width: 96vw;
 }
 .demo-popup_content {
   min-height: 0 !important;
@@ -651,6 +656,44 @@ body :is(input, button, select, textarea) {
 .kdp-done-reset:hover {
   background: rgba(28, 29, 31, 0.04);
 }
+.kdp-cal-wrap {
+  width: 100%;
+  margin: 0.75rem 0 0.85rem;
+  border: 1px solid rgba(28, 29, 31, 0.12);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: #ffffff;
+}
+.kdp-cal-frame {
+  display: block;
+  width: 100%;
+  height: 540px;
+  border: 0;
+  background: #ffffff;
+}
+@media (max-width: 640px) {
+  .kdp-cal-frame {
+    height: 620px;
+  }
+}
+.kdp-done-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+.kdp-cal-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #4B22C4;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.kdp-cal-link:hover {
+  color: #1c1d1f;
+}
 .kloz-preview-pill {
   display: inline-flex;
   align-items: center;
@@ -758,6 +801,10 @@ body :is(input, button, select, textarea) {
         resetBtn.addEventListener('click', function() {
           doneBox.classList.remove('is-visible');
           form.style.display = '';
+          var frame = doneBox.querySelector('.kdp-cal-frame');
+          if (frame) frame.removeAttribute('src');
+          var dlg = form.closest('dialog');
+          if (dlg) dlg.classList.remove('is-booking-step');
         });
       }
     });
@@ -825,16 +872,49 @@ body :is(input, button, select, textarea) {
           var wrap = f.parentElement;
           var done = wrap && wrap.querySelector('.kdp-done');
           if (done) {
+            var firstName = (data.fullName.trim().split(/\s+/)[0]) || 'there';
+            var calBase = 'https://cal.com/quadri-ismail-5hjzbh/klozdesk-workflow-review';
+            var params = new URLSearchParams();
+            params.set('name', data.fullName);
+            params.set('email', data.workEmail);
+            var noteParts = [
+              data.company ? 'Company: ' + data.company : '',
+              data.role ? 'Role: ' + data.role : '',
+              data.industry ? 'Industry: ' + data.industry : '',
+              data.teamSize ? 'Team size: ' + data.teamSize : '',
+              data.workflow ? 'Current workflow: ' + data.workflow : ''
+            ].filter(Boolean);
+            if (noteParts.length) params.set('notes', noteParts.join(' | '));
+            var directUrl = (result.body && result.body.bookingUrl) || (calBase + '?' + params.toString());
+            var embedParams = new URLSearchParams(params.toString());
+            embedParams.set('embed', 'true');
+            embedParams.set('layout', 'month_view');
+            embedParams.set('theme', 'light');
+            var embedUrl = calBase + '?' + embedParams.toString();
+
             var titleEl = done.querySelector('.kdp-done-title');
             var textEl = done.querySelector('.kdp-done-text');
+            var frameEl = done.querySelector('.kdp-cal-frame');
+            var linkEl = done.querySelector('.kdp-cal-link');
             if (titleEl) {
-              titleEl.textContent = 'Thanks, ' + (data.fullName.split(' ')[0] || 'there') + '. Your 20-minute workflow review for ' + (data.company || 'your team') + ' is requested.';
+              titleEl.textContent = 'Thanks, ' + firstName + '. Pick a time for your 20-minute workflow review.';
             }
             if (textEl) {
-              var details = [data.role, data.industry, data.teamSize].filter(Boolean).join(' · '); textEl.textContent = 'Reference ' + (result.body.id || '') + (details ? ' · ' + details + ' · ' : ' · ') + 'We have saved your request and will email ' + data.workEmail + ' within one business day to schedule your 20-minute workflow review.';
+              textEl.textContent = 'Choose a slot below for ' + (data.company || 'your team') + '. Both you (' + data.workEmail + ') and our team will automatically receive the calendar invite and Google Meet link.';
+            }
+            if (frameEl) {
+              frameEl.setAttribute('src', embedUrl);
+            }
+            if (linkEl) {
+              linkEl.setAttribute('href', directUrl);
             }
             f.style.display = 'none';
             done.classList.add('is-visible');
+            var dlg = f.closest('dialog');
+            if (dlg) {
+              dlg.classList.add('is-booking-step');
+              dlg.scrollTop = 0;
+            }
           }
         })
         .catch(function() {
@@ -899,10 +979,16 @@ body :is(input, button, select, textarea) {
     </div>
   </form>
   <div class="kdp-done" role="status" aria-live="polite">
-    <div class="kdp-done-badge">✓ Workflow Review Requested</div>
-    <h3 class="kdp-done-title">Thanks. Your 20-minute workflow review is requested.</h3>
-    <p class="kdp-done-text">We have saved your request and will email you within one business day to confirm a time.</p>
-    <button type="button" class="kdp-done-reset">Edit response</button>
+    <div class="kdp-done-badge">✓ Step 2 of 2 · Pick a 20-minute slot</div>
+    <h3 class="kdp-done-title">Thanks. Pick a time for your 20-minute workflow review.</h3>
+    <p class="kdp-done-text">Choose a slot below — both you and our team will automatically receive a calendar invite and Google Meet link.</p>
+    <div class="kdp-cal-wrap">
+      <iframe class="kdp-cal-frame" title="Schedule your 20-minute Klozdesk workflow review" loading="lazy" allow="payment"></iframe>
+    </div>
+    <div class="kdp-done-footer">
+      <a class="kdp-cal-link" href="https://cal.com/quadri-ismail-5hjzbh/klozdesk-workflow-review" target="_blank" rel="noopener noreferrer">Open calendar in a new tab ↗</a>
+      <button type="button" class="kdp-done-reset">Edit details</button>
+    </div>
   </div>
 </div></div></div><button aria-label="Close" type="button" commandfor="w-modal-1f74b4bb-7658-de0b-e131-3fe85dd3b4c9__a9a3a930-3541-0d2b-cc10-4ec370f5bcf3" command="close" class="demo-popup_close w-inline-block w-modal-trigger"><div class="w-embed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.4 19L5 17.6L10.6 12L5 6.4L6.4 5L12 10.6L17.6 5L19 6.4L13.4 12L19 17.6L17.6 19L12 13.4L6.4 19Z" fill="currentColor"/></svg></div></button></dialog><div id="main-content" class="nav_skip-target"></div></header><main class="main-wrapper"><section class="section_legal"><div class="padding-global padding-section-medium"><div class="container-large"><div class="legal_component"><nav aria-label="Legal documents" class="legal_docs"><div class="legal_label">Legal</div><div class="w-dyn-list"><div role="list" class="w-dyn-items"><div role="listitem" class="w-dyn-item"><a data-legal-slug="terms-of-service" href="/legal/terms-of-service" class="legal_doc-link">Terms of service</a></div><div role="listitem" class="w-dyn-item"><a data-legal-slug="privacy-policy" href="/legal/privacy-policy" class="legal_doc-link">Privacy policy</a></div></div></div></nav><article class="legal_doc"><h1 class="heading-style-h1">Terms of service.</h1><div class="legal_meta"><div class="legal_meta-item"><div class="legal_meta-icon"><svg aria-hidden="true" fill="none" viewBox="0 0 20 20" height="18" width="18"><rect stroke-width="1.5" stroke="currentColor" rx="2.5" height="12.75" width="14" y="4.25" x="3"></rect><path stroke-linecap="round" stroke-width="1.5" stroke="currentColor" d="M3 8.5h14M7 2.75v3M13 2.75v3"></path></svg></div><div class="legal_meta-text"><div class="legal_meta-label">Last updated</div><div class="legal_meta-value">November 2026</div></div></div><div class="legal_meta-divider"></div><div class="legal_meta-item"><div class="legal_meta-icon"><svg aria-hidden="true" fill="none" viewBox="0 0 20 20" height="18" width="18"><path stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" stroke="currentColor" d="M4.5 17V4.25c0-.69.56-1.25 1.25-1.25h5.5c.69 0 1.25.56 1.25 1.25V17M12.5 8h2.25c.69 0 1.25.56 1.25 1.25V17M2.75 17h14.5"></path><path stroke-linecap="round" stroke-width="1.5" stroke="currentColor" d="M7.25 6.5h3M7.25 9.5h3M7.25 12.5h3"></path></svg></div><div class="legal_meta-text"><div class="legal_meta-label">Provided by</div><div class="legal_meta-value">Klozdesk</div></div></div></div><!-- <div class="legal_actions"><a href="#" class="legal_button">Download PDF</a></div> --><div class="legal_scope"><p class="legal_scope-text w-dyn-bind-empty"></p></div><div class="legal_rich w-richtext"><p>These Terms of Use govern your access to and use of <strong>useklozdesk.com</strong>, operated by <strong>Klozdesk</strong> (&ldquo;<strong>we</strong>&rdquo;, &ldquo;<strong>us</strong>&rdquo;, or &ldquo;<strong>our</strong>&rdquo;).</p>
 <h2>1. Purpose of this website</h2>

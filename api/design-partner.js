@@ -76,7 +76,24 @@ module.exports = async function handler(req, res) {
       }
     }
 
+    const bookingBaseUrl = (process.env.CAL_BOOKING_URL || 'https://cal.com/quadri-ismail-5hjzbh/klozdesk-workflow-review').trim();
+    const bookingParams = new URLSearchParams();
+    bookingParams.set('name', fullName);
+    bookingParams.set('email', workEmail);
+    const noteParts = [
+      company ? 'Company: ' + company : '',
+      role ? 'Role: ' + role : '',
+      industry ? 'Industry: ' + industry : '',
+      teamSize ? 'Team size: ' + teamSize : '',
+      workflow ? 'Current workflow: ' + workflow : ''
+    ].filter(Boolean);
+    if (noteParts.length) {
+      bookingParams.set('notes', noteParts.join(' | '));
+    }
+    const bookingUrl = bookingBaseUrl + (bookingBaseUrl.includes('?') ? '&' : '?') + bookingParams.toString();
+
     const { RESEND_API_KEY, DESIGN_PARTNER_INBOX, DESIGN_PARTNER_FROM } = process.env;
+    let prospectEmailSent = false;
     if (RESEND_API_KEY || DESIGN_PARTNER_INBOX || DESIGN_PARTNER_FROM) {
       if (!RESEND_API_KEY || !DESIGN_PARTNER_INBOX || !DESIGN_PARTNER_FROM) {
         console.error('Design partner email configuration is incomplete.');
@@ -93,7 +110,8 @@ module.exports = async function handler(req, res) {
         body: JSON.stringify({
           from: DESIGN_PARTNER_FROM,
           to: [DESIGN_PARTNER_INBOX],
-          subject: 'Klozdesk workflow review enquiry · ' + submissionId,
+          reply_to: workEmail,
+          subject: 'Klozdesk workflow review enquiry · ' + company + ' (' + submissionId + ')',
           text: [
             'Name: ' + fullName,
             'Email: ' + workEmail,
@@ -101,7 +119,9 @@ module.exports = async function handler(req, res) {
             'Received: ' + record.receivedAt,
             ...Object.entries({ role, industry, teamSize, workflow })
               .filter(([, value]) => value)
-              .map(([label, value]) => label + ': ' + value)
+              .map(([label, value]) => label + ': ' + value),
+            '',
+            'Pre-filled booking link: ' + bookingUrl
           ].join('\n')
         })
       });
@@ -110,12 +130,54 @@ module.exports = async function handler(req, res) {
         console.error('Design partner email rejected with status', response.status);
         return res.status(502).json({ ok: false, error: 'Unable to deliver your enquiry right now.' });
       }
+
+      // Best-effort confirmation email to the prospect with their direct booking link
+      try {
+        const firstName = fullName.split(/\s+/)[0] || 'there';
+        const prospectRes = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: 'Bearer ' + RESEND_API_KEY,
+            'Content-Type': 'application/json'
+          },
+          signal: AbortSignal.timeout(8000),
+          body: JSON.stringify({
+            from: DESIGN_PARTNER_FROM,
+            to: [workEmail],
+            reply_to: DESIGN_PARTNER_INBOX,
+            subject: 'Book your 20-minute Klozdesk workflow review',
+            text: [
+              'Hi ' + firstName + ',',
+              '',
+              'Thanks for requesting a 20-minute Klozdesk workflow review for ' + company + '.',
+              '',
+              'If you have not picked a time yet, you can choose a slot directly here:',
+              bookingUrl,
+              '',
+              'Once you select a time, you will automatically receive a calendar invite and Google Meet link.',
+              '',
+              'Best,',
+              'Quadri Ismail',
+              'Co-founder, Klozdesk'
+            ].join('\n')
+          })
+        });
+        if (prospectRes.ok) {
+          prospectEmailSent = true;
+        } else {
+          console.warn('Prospect confirmation email skipped with status', prospectRes.status);
+        }
+      } catch (e) {
+        console.warn('Prospect confirmation email warning:', e.message);
+      }
     }
 
     return res.status(200).json({
       ok: true,
       id: submissionId,
-      receivedAt: record.receivedAt
+      receivedAt: record.receivedAt,
+      bookingUrl,
+      prospectEmailSent
     });
   } catch (err) {
     console.error('Design partner submission error:', err);
