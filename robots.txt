@@ -1,48 +1,34 @@
 # =========================
-# GLOBAL RULES
+# KLOZDESK GLOBAL CRAWL RULES
 # =========================
 User-agent: *
 Allow: /
-# Block low-value / system paths (adjust if needed)
 Disallow: /api/
 Disallow: /admin/
-Disallow: /dashboard/
-Disallow: /cart/
-Disallow: /checkout/
-Disallow: /search*
+Disallow: /support/
 Disallow: /*?*utm_
 Disallow: /*?*ref=
+
 # =========================
-# AI CRAWLERS (CONTROL LAYER)
+# AI SEARCH & RETRIEVAL BOTS
 # =========================
-# OpenAI (training bot)
 User-agent: GPTBot
 Allow: /
-# OpenAI real-time search bot (important for ChatGPT retrieval)
 User-agent: OAI-SearchBot
 Allow: /
-# Anthropic
 User-agent: ClaudeBot
 Allow: /
-# Perplexity
 User-agent: PerplexityBot
 Allow: /
-# Google AI training control (does NOT affect SEO)
 User-agent: Google-Extended
 Allow: /
+
 # =========================
-# BLOCK SEO SCRAPERS
-# =========================
-User-agent: AhrefsBot
-Disallow: /
-User-agent: SemrushBot
-Disallow: /
-# =========================
-# OPTIONAL: OTHER NOISY BOTS
+# BLOCK NOISY SCRAPERS
 # =========================
 User-agent: MJ12bot
 Disallow: /
 User-agent: dotbot
 Disallow: /
 
-Sitemap: https://www.dreamteam.ai/sitemap.xml
+Sitemap: https://klozdesk.com/sitemap.xml
