@@ -973,7 +973,7 @@ body :is(input, button, select, textarea) {
           if (submitBtn) submitBtn.disabled = false;
           if (!result.ok) {
             if (submitErr) {
-              submitErr.textContent = (result.body && result.body.error) || 'Could not save your application. Please try again or email hello@klozdesk.com.';
+              submitErr.textContent = (result.body && result.body.error) || 'Could not save your application. Please try again or email contact@klozdesk.com.';
               submitErr.classList.add('is-visible');
             }
             return;
@@ -1034,7 +1034,7 @@ body :is(input, button, select, textarea) {
           if (btnLabel) btnLabel.textContent = origText;
           if (submitBtn) submitBtn.disabled = false;
           if (submitErr) {
-            submitErr.textContent = 'Network error while saving your application. Please try again or email hello@klozdesk.com.';
+            submitErr.textContent = 'Network error while saving your application. Please try again or email contact@klozdesk.com.';
             submitErr.classList.add('is-visible');
           }
         });
