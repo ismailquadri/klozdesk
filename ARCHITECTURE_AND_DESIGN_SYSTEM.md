@@ -1,6 +1,6 @@
 # Klozdesk — Platform System Architecture & Design, UX, Motion, Media & Copy Constitution
 
-**Engineered by Sparkr Digitals** | **Domains:** `useklozdesk.com` (Marketing) · `app.useklozdesk.com` (Command Center) · `api.useklozdesk.com` (Webhook & Agent Mesh)
+**Engineered by Sparkr Digitals** | **Domains:** `klozdesk.com` (Marketing) · `app.klozdesk.com` (Command Center) · `api.klozdesk.com` (Webhook & Agent Mesh)
 
 > [!IMPORTANT]
 > **Vision & North Star**
@@ -207,7 +207,7 @@ To keep monthly infrastructure burn predictable (`~$20–$40/mo` flat) **without
 
 ```mermaid
 flowchart LR
-    subgraph Vercel["Vercel Edge & Serverless (app.useklozdesk.com)"]
+    subgraph Vercel["Vercel Edge & Serverless (app.klozdesk.com)"]
         NextUI["Next.js 15 App Router UI\n(Firecrawl Open-Scouts Design System)"]
         EdgeWH["Fast-Ack Webhook Ingestion\n(/api/webhooks/* <50ms ACK)"]
     end
@@ -408,4 +408,4 @@ With this architecture and design constitution locked, we will now execute the b
 3. **Build the Living Deal Memory Store & API Layer (`/api/deals`, `/api/teammates/{tobi,zara,koda,oga}`):**
    - Idempotent webhook simulation, Kobo-accurate Naira ledger, CAC/DMARC verifier, presence-gated WhatsApp cadence engine, and English/Pidgin voice-note-to-CRM parser.
 4. **Build All 7 Interactive Application Views (`/`, `/pipeline`, `/teammates/tobi`, `/teammates/zara`, `/teammates/koda`, `/teammates/oga`, `/settings`)** adhering strictly to the Design, Media, Motion, UX, and Copy Constitution above.
-5. **Verify, Link from `useklozdesk.com`, Push to GitHub & Deploy to Vercel.**
+5. **Verify, Link from `klozdesk.com`, Push to GitHub & Deploy to Vercel.**
