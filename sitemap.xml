@@ -1,57 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://klozdesk.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en-NG" href="https://klozdesk.com/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://klozdesk.com/"/>
+    <loc>https://www.klozdesk.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en-NG" href="https://www.klozdesk.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.klozdesk.com/"/>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://klozdesk.com/product</loc>
-    <xhtml:link rel="alternate" hreflang="en-NG" href="https://klozdesk.com/product"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://klozdesk.com/product"/>
+    <loc>https://www.klozdesk.com/product</loc>
+    <xhtml:link rel="alternate" hreflang="en-NG" href="https://www.klozdesk.com/product"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.klozdesk.com/product"/>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://klozdesk.com/pricing</loc>
-    <xhtml:link rel="alternate" hreflang="en-NG" href="https://klozdesk.com/pricing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://klozdesk.com/pricing"/>
+    <loc>https://www.klozdesk.com/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="en-NG" href="https://www.klozdesk.com/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.klozdesk.com/pricing"/>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://klozdesk.com/about</loc>
-    <xhtml:link rel="alternate" hreflang="en-NG" href="https://klozdesk.com/about"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://klozdesk.com/about"/>
+    <loc>https://www.klozdesk.com/about</loc>
+    <xhtml:link rel="alternate" hreflang="en-NG" href="https://www.klozdesk.com/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.klozdesk.com/about"/>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://klozdesk.com/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en-NG" href="https://klozdesk.com/contact"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://klozdesk.com/contact"/>
+    <loc>https://www.klozdesk.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en-NG" href="https://www.klozdesk.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.klozdesk.com/contact"/>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://klozdesk.com/legal/privacy-policy</loc>
-    <xhtml:link rel="alternate" hreflang="en-NG" href="https://klozdesk.com/legal/privacy-policy"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://klozdesk.com/legal/privacy-policy"/>
+    <loc>https://www.klozdesk.com/legal/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en-NG" href="https://www.klozdesk.com/legal/privacy-policy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.klozdesk.com/legal/privacy-policy"/>
     <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://klozdesk.com/legal/terms-of-service</loc>
-    <xhtml:link rel="alternate" hreflang="en-NG" href="https://klozdesk.com/legal/terms-of-service"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://klozdesk.com/legal/terms-of-service"/>
+    <loc>https://www.klozdesk.com/legal/terms-of-service</loc>
+    <xhtml:link rel="alternate" hreflang="en-NG" href="https://www.klozdesk.com/legal/terms-of-service"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.klozdesk.com/legal/terms-of-service"/>
     <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
