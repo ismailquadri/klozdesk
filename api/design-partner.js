@@ -1,8 +1,26 @@
 const fs = require('fs');
-const path = require('path');
+
+const ALLOWED_ORIGINS = new Set([
+  'https://www.klozdesk.com',
+  'https://klozdesk.com',
+  'http://localhost:3000',
+  'http://localhost:8000',
+  'http://127.0.0.1:3000',
+  'http://127.0.0.1:8000'
+]);
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function sanitizeField(value, maxLen) {
+  return String(value || '').replace(/[\r\n]+/g, ' ').trim().slice(0, maxLen);
+}
 
 module.exports = async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
@@ -24,19 +42,32 @@ module.exports = async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const fullName = String(body.fullName || '').trim();
-    const workEmail = String(body.workEmail || '').trim();
-    const company = String(body.company || '').trim();
-    const role = String(body.role || '').trim();
-    const industry = String(body.industry || '').trim();
-    const teamSize = String(body.teamSize || '').trim();
-    const workflow = String(body.workflow || '').trim();
+
+    // Silent honeypot for automated form spam
+    if (body.website && String(body.website).trim() !== '') {
+      return res.status(200).json({ ok: true, id: 'kdp_ok' });
+    }
+
+    const fullName = sanitizeField(body.fullName, 120);
+    const workEmail = sanitizeField(body.workEmail, 254).toLowerCase();
+    const company = sanitizeField(body.company, 160);
+    const role = sanitizeField(body.role, 120);
+    const industry = sanitizeField(body.industry, 120);
+    const teamSize = sanitizeField(body.teamSize, 60);
+    const workflow = String(body.workflow || '').trim().slice(0, 2000);
     const consent = Boolean(body.consent);
 
     if (!fullName || !workEmail || !company || !consent) {
       return res.status(400).json({
         ok: false,
         error: 'Please enter your name, work email, company name, and acknowledge the privacy notice.'
+      });
+    }
+
+    if (!EMAIL_RE.test(workEmail)) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Please enter a valid work email address.'
       });
     }
 
@@ -52,23 +83,25 @@ module.exports = async function handler(req, res) {
       workflow,
       consent,
       receivedAt: new Date().toISOString(),
-      userAgent: req.headers['user-agent'] || ''
+      userAgent: sanitizeField(req.headers['user-agent'], 300)
     };
 
     // Structured log in Vercel runtime logs for durable retrieval
     console.info('KLOZDESK_DESIGN_PARTNER_SUBMISSION', JSON.stringify(record));
 
-    // Persist to /tmp in serverless environment
+    // Persist to /tmp in serverless environment (ephemeral backup only)
     try {
       fs.appendFileSync('/tmp/klozdesk_design_partners.jsonl', JSON.stringify(record) + '\n', 'utf8');
     } catch (e) {}
 
     // Optional webhook forwarding if DESIGN_PARTNER_WEBHOOK_URL is configured
-    if (process.env.DESIGN_PARTNER_WEBHOOK_URL && typeof fetch === 'function') {
+    const hasWebhook = Boolean(process.env.DESIGN_PARTNER_WEBHOOK_URL && typeof fetch === 'function');
+    if (hasWebhook) {
       try {
         await fetch(process.env.DESIGN_PARTNER_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(8000),
           body: JSON.stringify(record)
         });
       } catch (e) {
@@ -93,8 +126,13 @@ module.exports = async function handler(req, res) {
     const bookingUrl = bookingBaseUrl + (bookingBaseUrl.includes('?') ? '&' : '?') + bookingParams.toString();
 
     const { RESEND_API_KEY, DESIGN_PARTNER_INBOX, DESIGN_PARTNER_FROM } = process.env;
+    const hasEmailConfig = Boolean(RESEND_API_KEY || DESIGN_PARTNER_INBOX || DESIGN_PARTNER_FROM);
+    if (!hasEmailConfig && !hasWebhook) {
+      console.warn('KLOZDESK_DELIVERY_WARNING: Neither Resend email nor DESIGN_PARTNER_WEBHOOK_URL is configured; lead saved to logs only.');
+    }
+
     let prospectEmailSent = false;
-    if (RESEND_API_KEY || DESIGN_PARTNER_INBOX || DESIGN_PARTNER_FROM) {
+    if (hasEmailConfig) {
       if (!RESEND_API_KEY || !DESIGN_PARTNER_INBOX || !DESIGN_PARTNER_FROM) {
         console.error('Design partner email configuration is incomplete.');
         return res.status(503).json({ ok: false, error: 'Unable to deliver your enquiry right now.' });

@@ -1,0 +1,5 @@
+# Exclude internal documentation, local dev server, and mirror metadata from public Vercel deployment
+ARCHITECTURE_AND_DESIGN_SYSTEM.md
+DESIGN_SYSTEM.md
+serve.py
+_url_map.json

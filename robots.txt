@@ -4,6 +4,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /api-docs/
 Disallow: /admin/
 Disallow: /support/
 Disallow: /*?*utm_
