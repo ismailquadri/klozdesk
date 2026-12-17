@@ -32,4 +32,4 @@ Disallow: /
 User-agent: dotbot
 Disallow: /
 
-Sitemap: https://www.klozdesk.com/sitemap.xml
+Sitemap: https://klozdesk.com/sitemap.xml
