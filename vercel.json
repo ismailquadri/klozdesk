@@ -1,28 +1,5 @@
 {
   "cleanUrls": true,
-  "redirects": [
-    {"source":"/","has":[{"type":"host","value":"klosdesk.vercel.app"}],"destination":"https://www.klozdesk.com/","permanent":true},
-    {"source":"/product","has":[{"type":"host","value":"klosdesk.vercel.app"}],"destination":"https://www.klozdesk.com/product","permanent":true},
-    {"source":"/pricing","has":[{"type":"host","value":"klosdesk.vercel.app"}],"destination":"https://www.klozdesk.com/pricing","permanent":true},
-    {"source":"/about","has":[{"type":"host","value":"klosdesk.vercel.app"}],"destination":"https://www.klozdesk.com/about","permanent":true},
-    {"source":"/contact","has":[{"type":"host","value":"klosdesk.vercel.app"}],"destination":"https://www.klozdesk.com/contact","permanent":true},
-    {"source":"/legal/privacy-policy","has":[{"type":"host","value":"klosdesk.vercel.app"}],"destination":"https://www.klozdesk.com/legal/privacy-policy","permanent":true},
-    {"source":"/legal/terms-of-service","has":[{"type":"host","value":"klosdesk.vercel.app"}],"destination":"https://www.klozdesk.com/legal/terms-of-service","permanent":true},
-    {"source":"/","has":[{"type":"host","value":"useklozdesk.com"}],"destination":"https://www.klozdesk.com/","permanent":true},
-    {"source":"/product","has":[{"type":"host","value":"useklozdesk.com"}],"destination":"https://www.klozdesk.com/product","permanent":true},
-    {"source":"/pricing","has":[{"type":"host","value":"useklozdesk.com"}],"destination":"https://www.klozdesk.com/pricing","permanent":true},
-    {"source":"/about","has":[{"type":"host","value":"useklozdesk.com"}],"destination":"https://www.klozdesk.com/about","permanent":true},
-    {"source":"/contact","has":[{"type":"host","value":"useklozdesk.com"}],"destination":"https://www.klozdesk.com/contact","permanent":true},
-    {"source":"/legal/privacy-policy","has":[{"type":"host","value":"useklozdesk.com"}],"destination":"https://www.klozdesk.com/legal/privacy-policy","permanent":true},
-    {"source":"/legal/terms-of-service","has":[{"type":"host","value":"useklozdesk.com"}],"destination":"https://www.klozdesk.com/legal/terms-of-service","permanent":true},
-    {"source":"/","has":[{"type":"host","value":"www.useklozdesk.com"}],"destination":"https://www.klozdesk.com/","permanent":true},
-    {"source":"/product","has":[{"type":"host","value":"www.useklozdesk.com"}],"destination":"https://www.klozdesk.com/product","permanent":true},
-    {"source":"/pricing","has":[{"type":"host","value":"www.useklozdesk.com"}],"destination":"https://www.klozdesk.com/pricing","permanent":true},
-    {"source":"/about","has":[{"type":"host","value":"www.useklozdesk.com"}],"destination":"https://www.klozdesk.com/about","permanent":true},
-    {"source":"/contact","has":[{"type":"host","value":"www.useklozdesk.com"}],"destination":"https://www.klozdesk.com/contact","permanent":true},
-    {"source":"/legal/privacy-policy","has":[{"type":"host","value":"www.useklozdesk.com"}],"destination":"https://www.klozdesk.com/legal/privacy-policy","permanent":true},
-    {"source":"/legal/terms-of-service","has":[{"type":"host","value":"www.useklozdesk.com"}],"destination":"https://www.klozdesk.com/legal/terms-of-service","permanent":true}
-  ],
   "rewrites": [
     {
       "source": "/legal/privacy-policy",
@@ -42,6 +19,21 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".+\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
