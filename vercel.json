@@ -7,6 +7,17 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "klosdesk\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://klozdesk.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
