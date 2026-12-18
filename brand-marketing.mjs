@@ -1,4 +1,10 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+
+const outputDirectory = 'public';
+await mkdir(outputDirectory, { recursive: true });
+await Promise.all(['assets', 'external', 'robots.txt', 'sitemap.xml'].map((entry) =>
+  cp(entry, join(outputDirectory, entry), { recursive: true })));
 
 const brandName = 'Klozdesk Africa';
 const pages = [
@@ -34,5 +40,7 @@ for (const page of pages) {
     return `<span style="display:inline-flex;align-items:center;gap:5px">${decorativeImage}${wordmarkText}</span>`;
   });
 
-  await writeFile(page, `${renameBrand(head)}</head>${updatedBody}`);
+  const outputPage = join(outputDirectory, page);
+  await mkdir(dirname(outputPage), { recursive: true });
+  await writeFile(outputPage, `${renameBrand(head)}</head>${updatedBody}`);
 }
