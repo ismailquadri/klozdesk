@@ -1,5 +1,23 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/introducing-dreamteam",
+      "destination": "https://klozdesk.com/about",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "klosdesk\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://klozdesk.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/legal/privacy-policy",
